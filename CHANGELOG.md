@@ -88,3 +88,76 @@ The implementation does not:
 - replace qualified human review.
 
 Structural validation and evidence-processing flags should not be interpreted as clinical or regulatory conclusions.
+---
+
+## Day 2 — Evidence Normalization and Integration Updates
+
+### 1. CSV Input Validation
+- Added validation for required CSV column headers.
+- Added strict validation of human-review flags.
+- Added date-format validation.
+- Improved handling of missing and invalid input values.
+
+### 2. Evidence Fingerprinting
+- Added SHA-256 calculation for the input CSV file.
+- Recorded the file fingerprint in provenance metadata.
+- Clarified that file fingerprinting identifies file contents but does not authenticate the original evidence source.
+
+### 3. Provenance Improvements
+- Added original source and original evidence identifier tracking.
+- Added ingestion timestamp and source-version information.
+- Preserved the transformation path:
+  `existing_csv → field_mapping → canonical_normalization`.
+
+### 4. Integration Improvements
+- Updated the local evidence integration adapter.
+- Added integration of normalized canonical evidence records.
+- Preserved original canonical records during processing.
+- Added status-specific human-review reasons.
+
+### 5. Duplicate and Conflict Testing
+- Added additional duplicate-detection test cases.
+- Added additional conflict-detection test cases.
+- Confirmed that detected conditions are flagged rather than automatically resolved or deleted.
+
+### 6. Human Review
+- Preserved review flags for records requiring further assessment.
+- Added specific review reasons for incomplete, unverified, and conflicting evidence.
+- Maintained `safety_confirmed=false` and `causality_confirmed=false`.
+
+### 7. Integration Output
+The Day 2 local workflow generated:
+
+`evidence_packet/day2_integrated_evidence_output.json`
+
+Recorded processing results:
+- Input records: 10
+- Structural validation results: 10
+- Invalid records: 0
+- Duplicate relationships detected: 0
+- Conflict relationships detected: 0
+- Human-review items: 9
+- Drug A matching: EXACT_MATCH
+
+### 8. Automated Testing
+- Added Day 2 normalizer tests.
+- Added Day 2 integration tests.
+- Expanded duplicate and conflict detection tests.
+- Executed the complete automated test suite.
+- Latest recorded result: 39/39 tests passed.
+
+Detailed results are documented in `TEST_RESULTS.md`.
+
+### 9. Dataset Authenticity and Limitations
+- Confirmed that `sample_data/evidence_records.csv` contains synthetic demonstration data created using ChatGPT.
+- The records have not been independently authenticated against original external source documents.
+- Source labels demonstrate the intended data structure, not verified external retrieval.
+- Software validation results do not establish scientific or clinical validity.
+
+### 10. Current Day 2 Status
+
+**Local evidence normalization and integration implementation: COMPLETED AND TESTED.**
+
+**Automated tests: 39/39 PASS.**
+
+**Final documentation, evidence-packet verification, screenshot collection, and submission audit: PENDING.**

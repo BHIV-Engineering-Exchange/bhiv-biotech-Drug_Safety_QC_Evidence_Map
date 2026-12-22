@@ -1,192 +1,1138 @@
-# REVIEW PACKET
+# Review Packet
 
-## BHIV Biotech — Drug Safety Evidence Integration Capability
+## Drug Safety & QC Evidence Mapping Foundation
 
-**Task ID:** BIOTECH-T3-SHRAVANI-DRUG-SAFETY
+### Biotech Learnship – Test 1
 
-**Owner:** BHIV Biotech
-
-**Implementation Scope:** Drug Safety / Pharmacovigilance Evidence Integration
+**Prepared by:** Shravani Jambhulkar  
+**Academic Background:** Fourth-Year B.Pharmacy Student  
+**Project Area:** Pharmacovigilance, Drug Safety, Laboratory QC and Evidence Validation
 
 ---
 
-## 1. Entry Point
+# 1. Entry Point
 
-The primary integration entry point is:
+This repository contains a research and mini-build project focused on:
+
+- Pharmacovigilance fundamentals
+- Drug-safety evidence
+- Safety signal identification
+- Laboratory Quality Control (QC)
+- Evidence validation
+- Data integrity
+- Evidence provenance
+- Batch/lot traceability
+- Structured evidence tracking
+
+The main entry point for the Python mini-build is:
 
 ```text
-integration/evidence_integration.py
+drug_safety_tracker.py
+```
 
----
-## 2. Core Execution Flow
+The sample evidence dataset is located at:
 
-The capability follows this deterministic flow:
+```text
+sample_data/evidence_records.csv
+```
 
-1. **Integration orchestration** — `integration/evidence_integration.py`
+The project can be started by running:
 
-   * Coordinates the end-to-end evidence processing flow.
-   * Produces the structured integrated evidence output.
-
-2. **Evidence normalization** — `normalization/normalize_evidence.py`
-
-   * Converts source records into the canonical evidence structure.
-   * Preserves source and provenance information while separating observation from interpretation.
-
-3. **Evidence validation** — `validation/validate_evidence.py`
-
-   * Checks required fields, evidence types, validation states, provenance, and structural data quality.
-   * Flags invalid or uncertain records for appropriate human review.
-
-Supporting modules for drug/product matching, duplicate detection, conflict detection, and human-review handling are invoked as part of the integration flow but are not counted as additional critical files in this three-file execution view.
-
-## 3. Live Flow
-
-The implemented evidence integration capability processes evidence through the following sequence:
-
-1. Evidence records are provided as structured input.
-2. Source and provenance information are preserved.
-3. Evidence fields are normalized into the canonical structure.
-4. Drug/product identity is matched deterministically.
-5. Required fields and structural data quality are validated.
-6. Duplicate evidence records are detected without deleting the original records.
-7. Conflicting observations are detected while preserving the underlying records.
-8. Records requiring additional human assessment are flagged for review.
-9. The processed evidence is returned as structured output suitable for downstream review or integration.
-
-The implementation is designed to preserve traceability from normalized evidence back to its original source information.
-
-The system does not automatically determine clinical causality, clinical diagnosis, regulatory significance, or final safety conclusions.
----
-
-## 4. Real Output
-
-The implemented capability has been executed locally during development and testing.
-
-The existing Drug Safety Evidence Tracker can be executed using:
-
-```powershell
+```bash
 python drug_safety_tracker.py --file sample_data/evidence_records.csv --drug "Drug A"
 ```
 
-The drug-matching component has also been tested with both unmatched and exact-match scenarios.
+The program loads the evidence records, searches for the selected drug/product, applies available filters, identifies validation status, flags records requiring human review, and produces structured JSON output.
 
-Example unmatched result:
+---
 
-```json
-{
-  "query": "Drug X",
-  "match_status": "UNMATCHED"
-}
+# 2. Core Execution Flow
+
+The overall project workflow is:
+
+```text
+Drug-Safety / QC Source
+        ↓
+Evidence Record
+        ↓
+Evidence Provenance
+        ↓
+Data Validation
+        ↓
+Validation Status
+        ↓
+Safety Observation Review
+        ↓
+Human Review Flag
+        ↓
+Structured JSON Output
+        ↓
+Future AI/DS Processing
 ```
 
-Example exact-match result:
+The Python mini-build follows this simplified execution flow:
+
+```text
+Start Program
+        ↓
+Load CSV Evidence File
+        ↓
+Check File Exists
+        ↓
+Check Dataset and Required Data
+        ↓
+Search by Drug/Product
+        ↓
+Apply Evidence Type Filter (if selected)
+        ↓
+Apply Validation Status Filter (if selected)
+        ↓
+Display Safety Observations
+        ↓
+Display Evidence Provenance
+        ↓
+Identify Records Requiring Human Review
+        ↓
+Count Validation Status Categories
+        ↓
+Generate Structured JSON Output
+        ↓
+Display Safety Disclaimer
+        ↓
+End Program
+```
+
+---
+
+# 3. Live/Sample Execution
+
+The project uses a fictional/sample dataset.
+
+No real patient-identifiable information is included.
+
+Example command:
+
+```bash
+python drug_safety_tracker.py --file sample_data/evidence_records.csv --drug "Drug A"
+```
+
+Example structured output:
 
 ```json
 {
-  "query": "Drug A",
-  "match_status": "EXACT_MATCH",
-  "matched_products": [
-    "drug a"
+  "drug_searched": "Drug A",
+  "evidence_found": 5,
+  "validated": 3,
+  "needs_review": 2,
+  "safety_signals": 2,
+  "evidence_sources": [
+    "FAERS",
+    "PubMed",
+    "Laboratory QC"
   ],
-  "human_review_required": false,
-  "reason": "Exactly one normalized product identity matched"
+  "human_review_required": true
 }
 ```
 
-These outputs demonstrate deterministic drug/product matching behavior for the tested cases.
+The exact numbers and sources depend on the sample dataset and selected filters.
 
-Automated tests have also been executed for validation, matching, duplicate detection, conflict detection, human-review handling, and integration behavior.
+The program clearly states that:
 
-The outputs are treated as evidence-processing results and not as clinical or regulatory conclusions.
+```text
+A flagged record requires further human review.
+
+It is not a clinical conclusion and does not prove
+that a drug caused an observed event.
+```
+
 ---
 
-## 5. What Changed
+# 4. Repository Components
 
-Final Test 3 extends the existing Drug Safety / Pharmacovigilance evidence work into a structured evidence-integration capability.
+The repository contains the following major components:
 
-The main implementation changes include:
+## Research Documentation
 
-* Introduced a canonical evidence schema for normalized safety evidence.
-* Added multi-stage evidence normalization.
-* Added deterministic drug/product identity matching.
-* Added required-field and structural validation.
-* Added duplicate detection while preserving original evidence records.
-* Added conflict detection while preserving conflicting evidence.
-* Added human-review flagging for records requiring additional assessment.
-* Added structured integration processing through the integration module.
-* Added automated tests covering the implemented evidence-processing capabilities.
-* Added deterministic structured outputs to support reproducibility and downstream integration.
-* Preserved evidence provenance and source information throughout processing.
-* Added documentation describing architecture, integration flow, testing, handover, and implementation changes.
+```text
+README.md
+RESEARCH_REPORT.md
+DATA_SOURCE_REGISTRY.md
+QC_EVIDENCE_MAP.md
+EVIDENCE_VALIDATION_MODEL.md
+LEARNING_NOTES.md
+REVIEW_PACKET.md
+```
 
-The implementation remains within the defined project boundaries and does not perform automatic clinical causality determination, diagnosis, regulatory decision-making, or deletion of conflicting evidence.
+## Python Mini-Build
+
+```text
+drug_safety_tracker.py
+```
+
+## Sample Data
+
+```text
+sample_data/
+    evidence_records.csv
+```
+
+## Testing
+
+```text
+tests/
+    TEST_RESULTS.md
+```
+
+## Visual Evidence
+
+```text
+screenshots/
+```
+
 ---
 
-## 6. Failure Cases
+# 5. What Was Built
 
-The implementation includes deterministic handling for important evidence-data failure scenarios.
+The following mini-build was developed as part of this project.
 
-### Missing or Invalid Fields
+## Drug Safety Evidence Tracker
 
-Evidence records with missing required fields are identified by the validation layer. The validation result is kept separate from the underlying evidence record.
+The Python program allows the user to:
 
-### Unmatched Drug/Product
+1. Load a CSV evidence file.
+2. Search by drug/product.
+3. Filter by evidence type.
+4. Filter by validation status.
+5. Display safety observations.
+6. Display evidence provenance.
+7. Identify records requiring human review.
+8. Produce structured JSON output.
 
-If a drug or product cannot be matched deterministically, the record is treated as unmatched rather than being silently assigned to another product.
+The program is designed as a simple educational evidence-tracking tool.
+
+It does not:
+
+- Diagnose patients.
+- Recommend treatment.
+- Make clinical decisions.
+- Establish causality.
+- Replace pharmacovigilance professionals.
+- Replace laboratory investigations.
+
+---
+
+# 6. What Changed During Development
+
+The project was developed step by step.
+
+The following components were created and integrated:
+
+### Phase 1 — Learning
+
+Learned and documented:
+
+- Pharmacovigilance.
+- Adverse event vs adverse drug reaction.
+- Seriousness vs severity.
+- Expected vs unexpected reactions.
+- Safety signals.
+- Signal detection.
+- Signal validation.
+- Basic causality assessment.
+- Post-marketing surveillance.
+- Medication-error reporting.
+- Drug-quality complaints.
+- QA vs QC.
+- Laboratory QC principles.
+- Batch/lot traceability.
+- Data integrity.
+- Evidence provenance.
+
+### Phase 2 — Research
+
+Created a structured registry of credible public drug-safety and pharmaceutical-quality sources.
+
+Sources included examples such as:
+
+- FDA FAERS.
+- OpenFDA.
+- DailyMed.
+- FDA Drug Safety Communications.
+- WHO pharmacovigilance resources.
+- PubMed.
+- ClinicalTrials.gov.
+- EMA safety information.
+- ICH guidelines.
+
+Each source was assessed for:
+
+- Purpose.
+- Type of information.
+- Accessibility.
+- Evidence quality.
+- Limitations.
+- Important terminology.
+- Potential project use.
+- Suitability for AI/Data Science processing.
+
+### Phase 3 — Evidence Map
+
+Created a structured workflow:
+
+```text
+Observation
+        ↓
+Report
+        ↓
+Data Validation
+        ↓
+Signal Detection
+        ↓
+Evidence Review
+        ↓
+QC/Laboratory Evidence
+        ↓
+Scientific Assessment
+        ↓
+Human Review
+        ↓
+Documentation
+        ↓
+Follow-up
+```
+
+### Phase 4 — QC Component
+
+Added laboratory QC evidence concepts including:
+
+- Sample identification.
+- Sample integrity.
+- Instrument calibration.
+- Reference standards.
+- Controls.
+- Replicates.
+- Measurement uncertainty.
+- OOS results.
+- OOT results.
+- Deviations.
+- Equipment maintenance.
+- Data integrity.
+- Audit trails.
+- Result review.
+- Batch/lot traceability.
+
+### Phase 5 — Evidence Validation Model
+
+Created a model to classify records as:
+
+- Validated.
+- Needs Review.
+- Incomplete.
+- Unverified.
+- Conflicting.
+
+The model also includes a human-review flag.
+
+### Phase 6 — Python Mini-Build
+
+Developed the Drug Safety Evidence Tracker using:
+
+- Python.
+- CSV structured data.
+- JSON output.
+- Command-line input.
+
+### Phase 7 — Testing
+
+Tested the program with:
+
+- Normal cases.
+- Invalid-input cases.
+- Evidence-validation edge cases.
+
+---
+
+# 7. Failure Cases Tested
+
+The following failure cases were considered and tested.
+
+## Missing Drug Name
+
+### Expected Behaviour
+
+The program should not silently perform an incorrect search.
+
+It should provide a clear error or request valid input.
+
+### Scientific Principle
+
+A missing drug/product identifier makes evidence linking unreliable.
+
+---
+
+## Unknown Drug
+
+### Expected Behaviour
+
+The program should display:
+
+```text
+No evidence found for the selected drug/product.
+```
+
+It should not create a false safety conclusion.
+
+---
+
+## Missing CSV File
+
+### Expected Behaviour
+
+The program should clearly report that the file cannot be found.
 
 Example:
 
-```json
-{
-  "query": "Drug X",
-  "match_status": "UNMATCHED"
-}
+```text
+ERROR: CSV file not found.
 ```
 
-### Ambiguous Drug/Product Match
+This issue was encountered during development and corrected by checking the correct file location and path.
 
-When more than one possible product identity can match a query, the system does not silently select one identity. The case can be identified for additional review.
-
-### Duplicate Evidence
-
-Potential duplicate records are detected while retaining the original evidence records. Detection does not silently delete evidence.
-
-### Conflicting Evidence
-
-Conflicting observations are identified according to the implemented deterministic conflict rules. Both underlying records are preserved so that the disagreement remains traceable.
-
-### Human Review
-
-Records requiring additional assessment can be flagged for human review. A human-review flag does not represent a clinical safety conclusion, adverse drug reaction causality determination, or regulatory decision.
-
-### Data Quality Limitation
-
-Structural validation checks whether evidence records meet defined data requirements. It does not independently verify the scientific truth or clinical validity of the underlying evidence.
 ---
 
-## 7. Proof
+## Incomplete Evidence Record
 
-The implementation can be reviewed using the following project artifacts:
+### Expected Behaviour
 
-| Proof Area                | Evidence Location                     |
-| ------------------------- | ------------------------------------- |
-| Canonical schema          | `schema/canonical_schema.json`        |
-| Integration entry point   | `integration/evidence_integration.py` |
-| Evidence normalization    | `normalization/normalize_evidence.py` |
-| Drug/product matching     | `matching/drug_matcher.py`            |
-| Evidence validation       | `validation/validate_evidence.py`     |
-| Duplicate detection       | `duplicates/detect_duplicates.py`     |
-| Conflict detection        | `conflicts/detect_conflicts.py`       |
-| Human-review handling     | `review/human_review.py`              |
-| Automated tests           | `tests/`                              |
-| Test results              | `TEST_RESULTS.md`                     |
-| Architecture              | `ARCHITECTURE.md`                     |
-| Integration documentation | `INTEGRATION.md`                      |
-| Current-state assessment  | `CURRENT_STATE.md`                    |
-| Handover documentation    | `HANDOVER.md`                         |
-| Change history            | `CHANGELOG.md`                        |
-| Code packet               | `evidence_packet/code_packet/`        |
+Records with missing important information should be identified as:
 
-The project also contains the `evidence_packet/` directory for review evidence, runtime material, screenshots, and supporting artifacts.
+```text
+Incomplete
+```
 
-The implementation should be reviewed together with the documented test results and known limitations. A successful test execution demonstrates implemented software behavior for the tested cases; it does not constitute clinical validation or regulatory approval.
+or:
+
+```text
+Needs Review
+```
+
+depending on the missing information and project logic.
+
+---
+
+## Invalid Validation Status
+
+### Expected Behaviour
+
+An invalid validation status should be flagged.
+
+The accepted project categories are:
+
+- Validated.
+- Needs Review.
+- Incomplete.
+- Unverified.
+- Conflicting.
+
+---
+
+## Duplicate Evidence ID
+
+### Expected Behaviour
+
+The system should identify the duplicate and flag it for review.
+
+The program should not automatically delete evidence because records may require investigation before they are classified as true duplicates.
+
+---
+
+## Conflicting Evidence
+
+### Expected Behaviour
+
+Conflicting records should not be automatically resolved by the program.
+
+They should be:
+
+```text
+Flagged
+        ↓
+Preserved
+        ↓
+Reviewed by a Human
+```
+
+---
+
+## Empty Dataset
+
+### Expected Behaviour
+
+The program should display a clear message indicating that no evidence records are available.
+
+It should not produce misleading summary statistics.
+
+---
+
+# 8. Test Evidence
+
+Testing included the following categories.
+
+## Normal Test Cases
+
+1. Search for a valid drug/product.
+2. Filter evidence by evidence type.
+3. Filter evidence by validation status.
+4. Display safety observations.
+5. Generate structured JSON output.
+
+## Invalid-Input Test Cases
+
+1. Missing drug name.
+2. Unknown drug.
+3. Missing CSV file.
+4. Invalid validation status.
+
+## Evidence-Validation Edge Cases
+
+1. Duplicate evidence ID.
+2. Conflicting evidence.
+3. Incomplete evidence record.
+4. Empty dataset.
+
+Detailed test information is documented in:
+
+```text
+tests/TEST_RESULTS.md
+```
+
+Screenshots of successful execution and testing are available in:
+
+```text
+screenshots/
+```
+
+---
+
+# 9. Scientific Safeguards Used
+
+The project was designed around the following mandatory distinctions:
+
+```text
+Reported Adverse Event
+≠
+Confirmed Adverse Drug Reaction
+```
+
+A reported event occurring after drug exposure does not automatically prove that the medicine caused the event.
+
+---
+
+```text
+Safety Signal
+≠
+Proof of Causality
+```
+
+A safety signal is information that may indicate a possible association and requires further assessment.
+
+---
+
+```text
+Laboratory/QC Finding
+≠
+Automatic Proof of Patient-Level Causality
+```
+
+A QC finding may provide important supporting evidence but requires scientific interpretation.
+
+---
+
+```text
+Human Review Flag
+≠
+Clinical Conclusion
+```
+
+A flag only indicates that further review is required.
+
+---
+
+# 10. Known Limitations
+
+This project is a research and educational foundation.
+
+The current version has several limitations.
+
+## Simplified Dataset
+
+The sample evidence records are fictional and intended only to demonstrate the structure of an evidence-tracking system.
+
+They are not real clinical or regulatory evidence.
+
+---
+
+## No Automatic Causality Assessment
+
+The system does not determine whether a drug caused an adverse event.
+
+Causality assessment requires appropriate scientific and professional evaluation.
+
+---
+
+## No Real-Time Data Integration
+
+The current version does not automatically connect to live systems such as:
+
+- FAERS.
+- OpenFDA.
+- DailyMed.
+- PubMed.
+- EMA databases.
+- Laboratory Information Management Systems.
+
+Future development could add carefully validated data integration.
+
+---
+
+## Simplified Validation Categories
+
+The categories:
+
+- Validated.
+- Needs Review.
+- Incomplete.
+- Unverified.
+- Conflicting.
+
+are designed for this project.
+
+A real-world regulated system may require more detailed procedures, controlled terminology, audit trails, permissions, and validation.
+
+---
+
+## Limited Duplicate Detection
+
+The current project demonstrates duplicate-ID checking conceptually.
+
+More advanced duplicate detection may compare:
+
+- Drug/product.
+- Observation.
+- Date.
+- Source.
+- Batch/lot.
+- Other relevant non-identifiable information.
+
+---
+
+## No Advanced Signal Detection Algorithm
+
+The project does not perform advanced statistical signal detection.
+
+Future AI/Data Science teams may add appropriate statistical methods while maintaining scientific and regulatory safeguards.
+
+---
+
+# 11. Next Recommended Work
+
+Future work may include the following.
+
+## 1. Standardized Terminology
+
+Add standardized terminology and controlled vocabularies where appropriate.
+
+For example:
+
+```text
+Medical Terminology
+        ↓
+Standardized Evidence Categories
+        ↓
+Improved Data Consistency
+```
+
+---
+
+## 2. Improved Duplicate Detection
+
+Develop methods to identify possible duplicate reports without incorrectly merging independent evidence.
+
+---
+
+## 3. Evidence Scoring
+
+Develop a transparent evidence-quality model that considers:
+
+- Source.
+- Completeness.
+- Documentation.
+- Provenance.
+- Limitations.
+
+Any scoring model should remain explainable and should not replace human judgement.
+
+---
+
+## 4. Source Integration
+
+Future versions may integrate selected public sources through approved access methods.
+
+Possible workflow:
+
+```text
+Public Source
+        ↓
+Data Extraction
+        ↓
+Source Validation
+        ↓
+Standardization
+        ↓
+Evidence Record
+        ↓
+Human Review
+```
+
+---
+
+## 5. Laboratory Data Integration
+
+Future versions could connect structured laboratory information such as:
+
+- Sample IDs.
+- Batch/lot information.
+- Test methods.
+- Calibration status.
+- QC results.
+- Deviations.
+- OOS/OOT investigations.
+
+---
+
+## 6. Improved User Interface
+
+The command-line application could be developed into:
+
+- Web application.
+- Dashboard.
+- Database application.
+- Internal evidence-review system.
+
+---
+
+## 7. Audit Trail
+
+Future systems should maintain appropriate audit information showing:
+
+```text
+Who changed a record?
+What was changed?
+When was it changed?
+Why was it changed?
+```
+
+This would improve traceability and data integrity.
+
+---
+
+# 12. Handover Information
+
+A future contributor should begin by reading:
+
+```text
+1. README.md
+2. RESEARCH_REPORT.md
+3. DATA_SOURCE_REGISTRY.md
+4. QC_EVIDENCE_MAP.md
+5. EVIDENCE_VALIDATION_MODEL.md
+6. LEARNING_NOTES.md
+7. REVIEW_PACKET.md
+```
+
+Then review:
+
+```text
+sample_data/evidence_records.csv
+```
+
+After understanding the data structure, review:
+
+```text
+drug_safety_tracker.py
+```
+
+Finally, review:
+
+```text
+tests/TEST_RESULTS.md
+```
+
+This order provides the scientific background before moving to the technical implementation.
+
+---
+
+# 13. Core Handover Model
+
+The project can be understood through the following complete model:
+
+```text
+PHARMACY / DRUG-SAFETY KNOWLEDGE
+                ↓
+         CREDIBLE SOURCES
+                ↓
+         STRUCTURED EVIDENCE
+                ↓
+      PROVENANCE + TRACEABILITY
+                ↓
+        DATA QUALITY CHECKS
+                ↓
+         VALIDATION STATUS
+                ↓
+       SAFETY/QC OBSERVATION
+                ↓
+        HUMAN REVIEW FLAG
+                ↓
+       DOCUMENTATION + REVIEW
+                ↓
+       STRUCTURED JSON OUTPUT
+                ↓
+      FUTURE AI/DS/SOFTWARE USE
+```
+
+---
+
+# 14. Final Project Summary
+
+This project established a first-layer foundation for organizing drug-safety and pharmaceutical-quality evidence.
+
+The completed work includes:
+
+- Pharmacovigilance learning.
+- Drug-safety research.
+- Public source registry.
+- Drug-safety evidence map.
+- Laboratory QC evidence framework.
+- Evidence-validation model.
+- Hypothetical structured evidence records.
+- Python-based Drug Safety Evidence Tracker.
+- Sample CSV dataset.
+- JSON output.
+- Test cases and results.
+- Screenshots.
+- Documentation.
+- Repository handover information.
+
+The project is not intended to be a finished clinical or regulatory system.
+
+Its purpose is to provide a reusable and structured foundation for future:
+
+```text
+Pharmacy Teams
+        +
+AI/Data Science Teams
+        +
+Software Teams
+        +
+Laboratory Teams
+        +
+QA/QC Teams
+```
+
+The final guiding principle of the project is:
+
+```text
+Observe
+        ↓
+Record
+        ↓
+Validate
+        ↓
+Trace
+        ↓
+Review
+        ↓
+Document
+        ↓
+Do Not Overinterpret
+```
+
+The system is designed to support trustworthy evidence handling while maintaining the most important scientific safeguards:
+
+```text
+Reported Event
+≠
+Confirmed Drug Causality
+```
+
+```text
+Safety Signal
+≠
+Proof of Causality
+```
+
+```text
+Flagged Record
+≠
+Clinical Conclusion
+```
+
+---
+
+# 15. Final Reviewer Checklist
+
+A reviewer can use the following checklist:
+
+- [ ] README explains how to run the project.
+- [ ] Research report explains the scientific background.
+- [ ] Data source registry documents credible information sources.
+- [ ] QC evidence map explains the laboratory QC component.
+- [ ] Evidence validation model defines validation categories.
+- [ ] Sample dataset contains fictional/non-identifiable records.
+- [ ] Python tracker loads and processes the CSV file.
+- [ ] Search functionality works.
+- [ ] Evidence type filtering works.
+- [ ] Validation status filtering works.
+- [ ] Safety observations are displayed.
+- [ ] Evidence provenance is displayed.
+- [ ] Human-review records are flagged.
+- [ ] Structured JSON output is generated.
+- [ ] Normal test cases are documented.
+- [ ] Invalid-input cases are documented.
+- [ ] Edge cases are documented.
+- [ ] Screenshots provide execution evidence.
+- [ ] Known limitations are documented.
+- [ ] Future recommended work is included.
+
+---
+
+# Conclusion
+
+This review packet provides a summary of the completed Drug Safety & QC Evidence Mapping Foundation project, including its execution flow, mini-build, testing, failure handling, limitations, and future development possibilities.
+
+The main achievement of this project is the creation of a structured evidence foundation that connects:
+
+```text
+Drug/Product
+        ↓
+Safety Observation
+        ↓
+Evidence
+        ↓
+QC/Provenance Information
+        ↓
+Validation Status
+        ↓
+Human Review
+        ↓
+Structured Output
+```
+
+The project demonstrates how pharmacy knowledge can be combined with research discipline, quality-control thinking, data integrity, evidence validation, and basic programming to create a foundation that future teams can continue to develop.
+---
+
+# 16. Day 2 Implementation and Integration Update
+
+## 16.1 Purpose
+
+This section records the additional technical work completed during Day 2 of the Drug Safety Evidence Mapping Foundation project.
+
+The work extended the original evidence tracker into a local, modular evidence-processing and integration workflow.
+
+## 16.2 Components Implemented and Enhanced
+
+The following components were implemented or enhanced:
+
+| Component | Day 2 Work |
+|---|---|
+| CSV ingestion | Required-header validation |
+| Normalization | Strict date and human-review flag validation |
+| Provenance | SHA-256 input-file fingerprint |
+| Integration adapter | Canonical record compatibility mapping |
+| Structural validation | Integrated validation checks |
+| Duplicate detection | Additional duplicate detection tests |
+| Conflict detection | Additional conflict detection tests |
+| Drug matching | Deterministic exact matching verification |
+| Human review | Evidence-status-specific review reasons |
+| Structured output | Integrated JSON evidence output |
+
+The canonical schema remains version 1.0.0.
+
+No canonical schema change is claimed.
+
+## 16.3 Day 2 Execution Results
+
+Input:
+
+```text
+sample_data/evidence_records.csv
+```
+
+Normalized input:
+
+```text
+evidence_packet/day2_provenance_validation.json
+```
+
+Integrated output:
+
+```text
+evidence_packet/day2_integrated_evidence_output.json
+```
+
+Execution summary:
+
+| Processing Item | Actual Result |
+|---|---:|
+| Input evidence records | 10 |
+| Normalized records | 10 |
+| Structural validation results | 10 |
+| Invalid records | 0 |
+| Duplicate relationships | 0 |
+| Conflict relationships | 0 |
+| Human-review items | 9 |
+| Drug A matching | EXACT_MATCH |
+
+These results describe the execution of the supplied demonstration dataset.
+
+They do not establish the authenticity or scientific validity of the evidence.
+
+## 16.4 Evidence Status Preservation
+
+The original evidence-status distribution was preserved:
+
+| Evidence Status | Records |
+|---|---:|
+| Validated | 5 |
+| Needs Review | 1 |
+| Incomplete | 2 |
+| Unverified | 1 |
+| Conflicting | 1 |
+| **Total** | **10** |
+
+Structural validation and original evidence status are separate concepts.
+
+A record can pass structural validation while retaining an original status such as Unverified or Conflicting.
+
+## 16.5 Human Review Results
+
+Nine records were identified for human review.
+
+Review reasons included:
+
+- SOURCE_RECORD_REVIEW_FLAG
+- EVIDENCE_STATUS_NEEDS_REVIEW
+- EVIDENCE_STATUS_INCOMPLETE
+- EVIDENCE_STATUS_UNVERIFIED
+- EVIDENCE_STATUS_CONFLICTING
+
+The integration output maintains:
+
+```text
+human_review_required = true
+safety_confirmed = false
+causality_confirmed = false
+```
+
+for the generated review entries.
+
+Human review remains necessary. These flags do not establish clinical causality or safety.
+
+## 16.6 Provenance and Data Integrity
+
+The normalizer records:
+
+- Original source.
+- Original evidence identifier.
+- Ingestion timestamp.
+- Transformation path.
+- Input artifact fingerprint.
+
+The transformation path is:
+
+```text
+existing_csv
+    ->
+field_mapping
+    ->
+canonical_normalization
+```
+
+The input CSV SHA-256 fingerprint supports file-integrity identification.
+
+It does not establish external source authenticity.
+
+## 16.7 Latest Automated Testing
+
+The expanded automated test suite contains 39 tests.
+
+Test collection:
+
+```text
+39 tests collected in 0.12s
+```
+
+Latest full-suite execution:
+
+```text
+39 passed in 1.01s
+```
+
+Result:
+
+**39/39 PASS**
+
+Detailed results are documented in:
+
+```text
+TEST_RESULTS.md
+```
+
+## 16.8 Important Dataset Limitation
+
+The supplied `evidence_records.csv` was created as synthetic demonstration data using ChatGPT.
+
+It is not an original external dataset and has not been independently authenticated against FAERS, PubMed, DailyMed, ClinicalTrials.gov, or laboratory source documents.
+
+Consequently:
+
+- The records must not be represented as verified real-world evidence.
+- Source labels demonstrate the intended data structure, not independently verified source retrieval.
+- The integration results demonstrate software processing, not clinical findings.
+
+## 16.9 Current Integration Boundary
+
+The current implementation demonstrates a local integration workflow.
+
+It does not establish:
+
+- Live external database connectivity.
+- Live BHIV runtime integration.
+- Production deployment.
+- Approved clinical or regulatory decision-making.
+- Automatic causality assessment.
+
+Further integration requires appropriate source verification, interface testing, schema review, and approval.
+
+## 16.10 Remaining Verification Work
+
+The following items remain subject to final project audit:
+
+- Verify all required documentation.
+- Verify evidence-packet contents.
+- Capture and inspect execution screenshots.
+- Verify runtime logs and generated output files.
+- Check README run instructions.
+- Review CHANGELOG and HANDOVER.
+- Complete the final requirement audit.
+- Confirm the final repository deliverables.
+
+## 16.11 Day 2 Status
+
+**Day 2 local evidence-processing and integration implementation: COMPLETED AND TESTED.**
+
+**Automated tests: 39/39 PASS.**
+
+**Final project submission and evidence-packet audit: PENDING.**
+
+---

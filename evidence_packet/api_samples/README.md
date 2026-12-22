@@ -1,32 +1,21 @@
-﻿# API and Data Exchange Samples
+# API Samples
 
-## Current exchange mechanism
-The agreed initial exchange mechanism is file-based JSON.
+## Current Status
 
-## Input
-The Drug Safety Evidence Integration workstream prepares normalized evidence records in JSON format.
+No live API endpoint is currently implemented or tested for the Drug Safety Evidence Integration capability.
 
-Reference input:
-- ../outputs/normalized_evidence_input.json
+The current implementation is executed locally through the Python integration and evidence-processing modules.
 
-## Output
-The producing workstream generates an integrated evidence JSON output.
+## Local Entry Point
 
-Reference output:
-- ../outputs/integrated_evidence_output.json
+integration/evidence_integration.py
 
-## Integration status
-- JSON file-based exchange: Agreed in principle.
-- Shared schema and final field mapping: Pending.
-- Receiving Biomedical Evidence Engine import adapter: Pending.
-- Structured QC output from receiving engine: Pending.
-- Live API integration: Not implemented or verified.
+## API Integration Boundary
 
-## Responsibility boundary
-The Drug Safety workstream prepares and exports normalized evidence with provenance.
-The receiving Biomedical Evidence Engine is responsible for its import adapter, compatibility checks, structured QC output, and receiving-side error handling.
+Future API integration may consume the structured evidence output produced by the integration capability.
 
-Uncertain records must remain subject to human review.
+No live API request or response is included because no tested API endpoint is currently available.
 
-## Important limitation
-These files demonstrate the producing workstream's local input and output. They do not prove successful ingestion by the receiving Biomedical Evidence Engine.
+## Review Note
+
+API integration should be treated as not implemented or not tested, rather than as a completed integration capability.

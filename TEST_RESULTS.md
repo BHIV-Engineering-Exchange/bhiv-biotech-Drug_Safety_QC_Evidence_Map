@@ -916,3 +916,120 @@ Final Test 3 automated and integration testing completed successfully.
 Overall testing status:
 
 **PASS — subject to final documentation, evidence-packet, screenshot, review-packet, and final requirement audit completion.**
+# 13. Latest Day 2 Test Verification
+
+## 13.1 Updated Automated Test Results
+
+The project test suite was expanded during Day 2 to cover additional normalization, provenance, integration, duplicate-detection, conflict-detection, and human-review behaviours.
+
+The earlier 23-test result in Section 12 is retained as a historical baseline.
+
+## 13.2 Test Collection
+
+Command:
+
+```powershell
+py -m pytest --collect-only -q
+```
+
+Actual result:
+
+```text
+39 tests collected in 0.12s
+```
+
+## 13.3 Full Automated Test Execution
+
+The latest full-suite execution completed with:
+
+```text
+39 passed in 1.01s
+```
+
+Overall result:
+
+**39/39 PASS**
+
+## 13.4 Test Coverage
+
+The 39 automated tests cover:
+
+- Evidence validation.
+- CSV header validation.
+- Date and human-review flag validation.
+- SHA-256 file fingerprint calculation.
+- Canonical record preservation.
+- Evidence-status-specific human-review flags.
+- Duplicate evidence detection.
+- Conflict detection.
+- Drug/product matching.
+- Human-review requirements.
+- Separation of human review from safety and causality confirmation.
+
+## 13.5 Interpretation
+
+The successful test results demonstrate the tested software behaviours. They do not establish the scientific authenticity, clinical validity, or regulatory significance of the evidence.
+
+The CSV dataset was created as synthetic demonstration data using ChatGPT. It must not be represented as independently verified real-world evidence.
+
+The SHA-256 fingerprint identifies the input file contents; it does not authenticate the underlying evidence.
+
+The current integration is a local software workflow. These results do not establish live external-source integration or production deployment.
+
+## 13.6 Overall Status
+
+| Verification Item | Latest Result |
+|---|---|
+| Automated tests collected | 39 |
+| Automated tests passed | 39 |
+| Automated test failures | 0 |
+| Test collection | PASS |
+| Full test execution | PASS |
+| Documentation and evidence packet | Pending final audit |
+| Final project completion | Pending final audit |
+
+**Latest automated test status: PASS — 39/39 tests.**
+
+Historical results are retained separately for traceability.
+## 14. Additional Edge-Case and Repeat-Run Verification
+
+**Verification date:** 22 December 2026
+
+### 14.1 Missing Input File
+
+- Test: Attempted to load a nonexistent evidence JSON file.
+- Expected behavior: Raise `FileNotFoundError`.
+- Actual behavior: File correctly rejected.
+- Result: PASS.
+
+### 14.2 Empty Evidence Input
+
+- Test: Processed a valid JSON wrapper containing zero evidence records.
+- Record count: 0.
+- Validation results: 0.
+- Matching status: UNMATCHED.
+- Human-review items: 1.
+- Review reason: DRUG_PRODUCT_MATCH_REVIEW.
+- Safety confirmed: False.
+- Causality confirmed: False.
+- Result: PASS.
+
+The workflow handled empty input without crashing and correctly flagged the unmatched drug query for human review.
+
+### 14.3 Repeat-Run Consistency
+
+The same normalized input and drug query were processed twice.
+
+| Metric | Run 1 | Run 2 |
+|---|---:|---:|
+| Evidence records | 10 | 10 |
+| Human-review items | 9 | 9 |
+
+The serialized integration outputs were identical.
+
+- Result: PASS.
+- Interpretation: The integration workflow is deterministic for the tested input and query.
+
+### 14.4 Verification Boundary
+
+These tests demonstrate local software behavior only. They do not authenticate the synthetic demonstration dataset, establish clinical causality, or demonstrate live API connectivity or production deployment.

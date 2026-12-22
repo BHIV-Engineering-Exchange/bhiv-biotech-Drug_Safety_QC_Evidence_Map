@@ -1172,3 +1172,112 @@ Clinical Conclusion
 ```
 
 This model therefore provides a reusable foundation for future pharmacy, AI/Data Science, software, laboratory, and QA/QC teams to organize evidence while maintaining traceability, scientific caution, data integrity, and appropriate human oversight.
+---
+
+# 22. Actual Implementation Status and Validation Boundaries
+
+## 22.1 Purpose
+
+This section distinguishes the proposed evidence-validation framework from the functionality verified in the current Day 2 Python implementation.
+
+The model describes broader validation principles for future drug-safety and pharmaceutical-quality evidence systems.
+
+Not every proposed assessment is currently automated.
+
+## 22.2 Implemented Validation Capabilities
+
+The current implementation demonstrates:
+
+- Required CSV header checking.
+- Human-review flag input checking.
+- Date-format validation.
+- Canonical evidence normalization.
+- Required-field structural validation.
+- Provenance metadata generation.
+- SHA-256 input-file fingerprint calculation.
+- Duplicate detection using implemented deterministic rules.
+- Conflict detection using implemented rule-based comparisons.
+- Drug/product exact matching.
+- Human-review queue generation.
+- Structured JSON output.
+
+## 22.3 Evidence Status Versus Structural Validation
+
+The following distinction must be maintained:
+
+| Concept | Meaning |
+|---|---|
+| Validated | Evidence status recorded in the demonstration dataset |
+| Needs Review | Evidence status indicating further assessment |
+| Incomplete | Evidence status indicating missing information |
+| Unverified | Evidence status indicating insufficient verification |
+| Conflicting | Evidence status indicating a recorded conflict |
+| VALID | Structural validation result returned by the current validator |
+
+A `VALID` structural validation result does not automatically change an evidence record's original evidence status.
+
+It also does not establish source authenticity, scientific quality, clinical validity or causality.
+
+## 22.4 Current Day 2 Execution Results
+
+The latest recorded integrated workflow produced:
+
+| Measurement | Result |
+|---|---:|
+| Input records | 10 |
+| Structural validation results | 10 |
+| Invalid records | 0 |
+| Duplicate results | 0 |
+| Conflict results | 0 |
+| Human-review items | 9 |
+| Drug A matching | EXACT_MATCH |
+
+All 10 records passed the implemented structural validation checks.
+
+The original evidence statuses were preserved.
+
+## 22.5 Synthetic Dataset Limitation
+
+The 10 records in `sample_data/evidence_records.csv` were created using ChatGPT as synthetic demonstration data.
+
+They were not independently retrieved or authenticated against the external sources named in the records.
+
+Consequently, these records must not be represented as verified real-world safety, clinical or laboratory evidence.
+
+The SHA-256 fingerprint identifies the input file contents but does not authenticate the underlying records.
+
+## 22.6 Proposed Capabilities Not Yet Fully Implemented
+
+The following concepts remain broader model requirements or future improvements rather than verified automated capabilities:
+
+- Scientific evidence-quality assessment.
+- Independent source authenticity verification.
+- Automated assessment of supporting-document credibility.
+- Clinical causality assessment.
+- MedDRA terminology mapping.
+- Formal reviewer approval and sign-off.
+- Regulatory decision-making.
+- Comprehensive scientific conflict resolution.
+- Live external-source retrieval.
+
+These activities require appropriate evidence, domain expertise, additional implementation and, where applicable, formal review.
+
+## 22.7 Test Verification
+
+Latest recorded full automated test-suite result:
+
+```text
+39 tests collected
+39 passed
+0 failed
+```
+
+Detailed results are documented in `TEST_RESULTS.md`.
+
+## 22.8 Final Interpretation
+
+The current implementation should be understood as a deterministic local evidence-processing and structural-validation capability.
+
+Its purpose is to organize, normalize, check, preserve and flag evidence for appropriate human review.
+
+It does not independently establish that an observation is scientifically correct or that a medicine caused an event.

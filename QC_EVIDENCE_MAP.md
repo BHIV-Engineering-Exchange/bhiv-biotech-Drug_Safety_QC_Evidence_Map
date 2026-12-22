@@ -1189,3 +1189,111 @@ Automatic Proof of Causality
 ```
 
 The purpose of the QC evidence map is to create a structured and traceable foundation that future pharmacy, laboratory, QA/QC, AI/Data Science, and software teams can expand while maintaining scientific caution and appropriate human review.
+---
+
+# 24. Actual Project Implementation Status and QC Evidence Boundary
+
+## 24.1 Purpose
+
+This section distinguishes the conceptual QC workflow described in this document from the capabilities demonstrated by the current Drug Safety Evidence Integration implementation.
+
+The QC stages described above represent a proposed evidence-organization and investigation framework.
+
+They must not be interpreted as laboratory activities performed by this software project.
+
+## 24.2 QC-Related Implementation
+
+The current demonstration dataset contains records labelled with categories such as:
+
+- Laboratory QC.
+- Drug Quality Complaint.
+- Medication Error Report.
+
+These labels demonstrate how different evidence categories can be represented in a structured dataset.
+
+The records are synthetic demonstration data created using ChatGPT. They are not independently authenticated laboratory reports, batch records, sample records, or actual quality investigations.
+
+## 24.3 Actual Software Capabilities
+
+The current implementation demonstrates:
+
+| Capability | Current Status |
+|---|---|
+| QC-related evidence representation | Implemented |
+| Product and evidence field normalization | Implemented |
+| Provenance metadata generation | Implemented |
+| Structural evidence validation | Implemented |
+| Duplicate detection | Implemented |
+| Rule-based conflict detection | Implemented |
+| Drug/product exact matching | Implemented |
+| Human-review flag generation | Implemented |
+| Structured JSON output | Implemented |
+| Actual laboratory testing | Not implemented |
+| Instrument calibration verification | Not implemented |
+| Sample integrity testing | Not implemented |
+| Batch/lot traceability verification | Not implemented |
+| OOS/OOT investigation | Not implemented |
+| GMP approval workflow | Not implemented |
+| Laboratory information system integration | Not demonstrated |
+
+## 24.4 Latest Integrated Workflow Results
+
+The latest recorded Day 2 execution produced:
+
+- Input records: 10
+- Structural validation results: 10
+- Invalid records: 0
+- Duplicate results: 0
+- Conflict results: 0
+- Human-review items: 9
+- Drug A matching status: EXACT_MATCH
+
+These results describe software processing only.
+
+They do not represent successful laboratory testing, QC approval, or independent scientific verification.
+
+## 24.5 QC Evidence Interpretation
+
+A structured record labelled Laboratory QC does not automatically establish that:
+
+- A laboratory test was performed.
+- A validated analytical method was followed.
+- An instrument was calibrated.
+- A sample was properly identified.
+- A batch was independently verified.
+- A QC result was approved.
+- A product met its applicable specification.
+
+Such conclusions require appropriate original laboratory documentation and qualified review.
+
+## 24.6 Relationship to Future QC Integration
+
+Future integration with genuine QC evidence may require:
+
+- Original laboratory records.
+- Sample and batch identifiers.
+- Approved method references.
+- Instrument and calibration records.
+- Raw data and calculations.
+- Applicable specifications.
+- OOS/OOT investigation records where relevant.
+- Reviewer and approval information.
+- Documented provenance and audit history.
+
+These requirements depend on the applicable laboratory quality system.
+
+## 24.7 Final Implementation Boundary
+
+**QC evidence representation:** Demonstrated.
+
+**Software-based structural validation:** Implemented and tested.
+
+**QC-related human-review flagging:** Demonstrated.
+
+**Actual laboratory investigation:** Not performed.
+
+**GMP compliance or QC approval:** Not established.
+
+**Clinical causality determination:** Outside project scope.
+
+The QC evidence map therefore serves as a conceptual foundation for future integration, while the current implementation remains a local software-based evidence-processing demonstration.
