@@ -1,0 +1,41 @@
+DAY 3 APPROVED-CONTRACT INTEGRATION RUN
+Date: 23 December 2026
+Producer contract: BHIV_Drug_Safety_Evidence v1.0.0
+Approval: Aman approved producer-side schema v1.0.0.
+
+INPUT:
+evidence_packet/outputs/normalized_evidence_input.json
+
+OUTPUT:
+evidence_packet/outputs/integrated_evidence_output.json
+
+RESULTS:
+Input records: 10
+Output records: 10
+Validation results: 10
+Validation errors: 0
+Duplicate results: 0
+Conflict results: 0
+Human-review items: 9
+Product matching: EXACT_MATCH
+Matched product: drug a
+
+PROVENANCE:
+All 10 records passed the five-field provenance completeness check.
+
+DATA INTEGRITY:
+All 10 records explicitly labelled synthetic demonstration data.
+All 10 records carry clinical and regulatory usage restrictions.
+
+HUMAN REVIEW:
+All 9 items require human review.
+Safety confirmed: False
+Causality confirmed: False
+
+LIMITATIONS:
+Synthetic demonstration data only.
+No live external-source retrieval.
+No clinical validation or causality conclusions.
+Receiver-side mapping approval remains pending.
+
+STATUS: PASS
