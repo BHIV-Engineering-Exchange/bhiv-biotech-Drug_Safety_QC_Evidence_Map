@@ -1136,3 +1136,294 @@ The following items remain subject to final project audit:
 **Final project submission and evidence-packet audit: PENDING.**
 
 ---
+# 17. Day 3 Representative Execution and Domain Review â€” 23 December 2026
+
+## 17.1 Objective
+
+Execute the existing drug safety evidence integration workflow using the available normalized demonstration dataset and inspect the resulting machine-readable output.
+
+The objective was to verify workflow execution, structural validation, product matching, duplicate/conflict checks, human-review queue generation, and traceability.
+
+No schema or API contract changes were made.
+
+## 17.2 Execution Details
+
+Input:
+
+`evidence_packet/day2_provenance_validation.json`
+
+Output:
+
+`evidence_packet/day3_integrated_evidence_output.json`
+
+Integration module:
+
+`integration/evidence_integration.py`
+
+Drug query:
+
+`Drug A`
+
+## 17.3 Execution Results
+
+| Check | Result |
+|---|---:|
+| Records processed | 10 |
+| Validation results | 10 |
+| Structural validation status | 10 VALID |
+| Validation errors | 0 |
+| Validation-triggered review items | 0 |
+| Drug matching | EXACT_MATCH |
+| Matched product | drug a |
+| Duplicate results | 0 |
+| Conflict results | 0 |
+| Overall human-review items | 9 |
+
+The generated JSON file was confirmed to exist and was successfully loaded using Python's JSON parser.
+
+## 17.4 Output Structure
+
+The Day 3 output contains the following top-level fields:
+
+- `integration_name`
+- `integration_version`
+- `source_schema`
+- `source_schema_version`
+- `record_count`
+- `query`
+- `matching`
+- `validation_results`
+- `duplicate_results`
+- `conflict_results`
+- `human_review_results`
+- `records`
+
+The validation results contain:
+
+- `evidence_id`
+- `validation_status`
+- `validation_errors`
+- `human_review_required`
+
+The matching results contain:
+
+- `query`
+- `match_status`
+- `matched_products`
+- `human_review_required`
+- `reason`
+
+## 17.5 Domain Review
+
+All 10 records passed the current integration adapter's structural validation rules.
+
+This result must not be interpreted as scientific or clinical validation.
+
+Nine records remain in the overall human-review queue. The distinction between validation-triggered review and overall source-record review must be maintained.
+
+No duplicate or conflict relationships were detected by the current implementation during this run. This does not establish that the underlying evidence is free from duplicates or contradictions.
+
+The exact matching result confirms only that the implemented matching rules identified one normalized product identity for the query Drug A.
+
+No clinical safety conclusion or causal relationship was established.
+
+## 17.6 Traceability Audit
+
+The inspected records contain an `evidence_provenance` object with:
+
+- `original_source`
+- `original_evidence_id`
+- `ingestion_timestamp`
+- `source_version`
+- `transformation_path`
+
+The source version includes the CSV SHA-256 fingerprint.
+
+The transformation path is:
+
+`existing_csv -> field_mapping -> canonical_normalization`
+
+The following fields were not present as separate top-level fields in the inspected records:
+
+- `source_url`
+- `timestamp`
+- `data_type`
+- `data_status`
+- `usage_restrictions`
+
+A nested `ingestion_timestamp` and an `evidence_provenance` object are present. Therefore, traceability coverage is partial rather than entirely absent.
+
+The output also does not provide a separately identified confidence score. No confidence value should be inferred from validation status or matching status.
+
+## 17.7 Human-Review Queue
+
+The overall review queue contains nine records:
+
+`EV001, EV002, EV003, EV005, EV006, EV007, EV008, EV009, EV010`
+
+The records are retained for human review because of source-record review flags and/or evidence-status conditions.
+
+All nine have:
+
+- Safety confirmation: false
+- Causality confirmation: false
+
+A review flag is a workflow instruction, not a confirmed adverse reaction, safety signal, or causal finding.
+
+## 17.8 Data Authenticity and Interpretation
+
+The input dataset contains 10 synthetic demonstration records created using ChatGPT.
+
+The records have not been independently authenticated against their labelled external sources.
+
+The Day 3 execution therefore demonstrates local software processing only. It does not establish real-world adverse-event evidence, live source ingestion, or clinical findings.
+
+The SHA-256 fingerprint identifies the file contents but does not prove source authenticity.
+
+## 17.9 Integration Gaps
+
+The following items require receiving-team review:
+
+1. Confirm the required source URL field and its expected representation.
+2. Confirm whether ingestion timestamp must also be represented as a separate top-level field.
+3. Agree on explicit data-type and data-status definitions.
+4. Agree on per-record synthetic/test classification.
+5. Confirm usage-restriction requirements.
+6. Confirm whether a confidence field is required and how it should be defined.
+7. Agree on the input/output contract and delivery location with Aman.
+8. Obtain designated schema/mapping authority approval before changing mappings or field definitions.
+
+No field renaming or semantic changes should be performed silently.
+
+## 17.10 Day 3 Test Baseline
+
+The existing automated suite was executed at the beginning of Day 3:
+
+`py -m pytest -q`
+
+Recorded result:
+
+`39 passed in 0.76s`
+
+This is the verified baseline result for the existing suite. No new Day 3 automated tests are claimed in this section.
+
+## 17.11 Day 3 Acceptance Status
+
+| Deliverable | Status |
+|---|---|
+| Representative local end-to-end execution | PASS |
+| Structured JSON output | PASS |
+| Structural validation results | PASS |
+| Exact drug matching test | PASS |
+| Duplicate/conflict checks executed | PASS |
+| Human-review queue generated | PASS |
+| Domain review notes | DOCUMENTED |
+| Traceability contract coverage | PARTIAL |
+| Integration gaps | IDENTIFIED |
+| Receiving-team contract agreement | PENDING |
+| Production integration | NOT CLAIMED |
+| Clinical validation | NOT CLAIMED |
+
+**Overall Day 3 status:** Local representative execution and structured output generation completed. Receiving-team review, contract agreement, and final evidence packaging remain pending.
+## 17.12 Approved Producer Contract and Final Delivery Update — 23 December 2026
+
+Aman has approved `BHIV_Drug_Safety_Evidence v1.0.0` as the producer-side input contract.
+
+The earlier integration questions in Section 17.9 are resolved as follows:
+
+| Item | Final decision |
+|---|---|
+| Separate source_url | Not required in v1.0.0 |
+| Timestamp | Use evidence_provenance.ingestion_timestamp |
+| Data type | Use evidence_type |
+| Data status | Use validation_status |
+| Synthetic/test classification | Explicitly labelled in source, supporting_documentation and limitations |
+| Usage restrictions | Documented in limitations |
+| Confidence score | Not mandatory; no numeric score invented |
+| Receiver mapping | Separate approval still pending |
+
+### 17.13 Approved File Exchange
+
+Input:
+`evidence_packet/outputs/normalized_evidence_input.json`
+
+Output:
+`evidence_packet/outputs/integrated_evidence_output.json`
+
+Both files were generated and verified with 10 records under `BHIV_Drug_Safety_Evidence v1.0.0`.
+
+The referenced `INPUT_OUTPUT_CONTRACT.md` was not located in the local repository. The exact wrapper structure should be checked against the authoritative copy before claiming full receiver-side contract conformance.
+
+### 17.14 Final Execution and Regression Results
+
+- Input records: 10
+- Output records: 10
+- Validation results: 10
+- Duplicate results: 0
+- Conflict results: 0
+- Human-review items: 9
+- Matching result: EXACT_MATCH
+- Synthetic labels: verified for all 10 records
+- Usage restrictions: verified for all 10 records
+- Provenance: preserved
+- Regression tests after producer-side updates: 39 passed in 0.87 seconds
+
+Zero detected duplicates or conflicts does not establish that no real-world duplicates or conflicts exist.
+
+The nine review items are not confirmed safety signals. No clinical safety or causality conclusion is established.
+
+### 17.15 Final Approval and Acceptance Status
+
+| Deliverable | Updated status |
+|---|---|
+| Producer schema v1.0.0 | APPROVED BY AMAN |
+| Synthetic-data labelling | PASS |
+| Usage restrictions | PASS |
+| Approved input file | GENERATED AND VERIFIED |
+| Integrated output file | GENERATED AND VERIFIED |
+| Regression tests | PASS — 39/39 |
+| Producer-side contract questions | RESOLVED |
+| Receiver-side mapping approval | PENDING |
+| Screenshots | NOT YET PROVIDED |
+| Production integration | NOT CLAIMED |
+| Clinical validation | NOT CLAIMED |
+
+### 17.16 Final Review Conclusion
+
+The producer-side Day 3 workflow and approved file-based exchange have been executed and documented using synthetic demonstration data.
+
+The producer schema remains unchanged. No receiver-side mapping changes have been made.
+
+The remaining dependencies are receiver-side mapping approval, confirmation of the authoritative wrapper specification, and completion of requested evidence packaging.
+
+
+## 17.13 Final Evidence Packaging Update — 23 December 2026
+
+The producer-side Day 3 evidence package has now been generated and verified.
+
+Completed:
+- Approved-contract input and integrated output JSON files saved in evidence_packet/outputs/.
+- Final automated test log saved; 39 tests passed.
+- Approved-contract integration execution log saved.
+- Final output verification log saved.
+- Original evidence IDs, provenance, synthetic-data labels, restrictions, and human-review queue verified.
+- All five final handover documents checked.
+
+Remaining:
+- Screenshots have intentionally been deferred and remain outstanding.
+- The authoritative INPUT_OUTPUT_CONTRACT.md wrapper specification still needs confirmation.
+- Receiver-side mapping approval remains pending from the designated authority.
+
+Updated status: Producer-side evidence packaging completed except for screenshots.
+
+## 17.14 Screenshot Evidence Completion — 23 December 2026
+
+The three Day 3 screenshots have now been captured and saved in evidence_packet/screenshots/.
+
+1. day3_final_test_result.png
+2. day3_approved_contract_integration.png
+3. day3_final_delivery_files.png
+
+All three files were verified to exist and have non-zero file sizes.
+
+Updated status: Screenshot evidence completed. Producer-side Day 3 evidence packaging is complete, subject to the outstanding external contract-document confirmation and receiver-side mapping approval.
