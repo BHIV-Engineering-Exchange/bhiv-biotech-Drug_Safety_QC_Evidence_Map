@@ -142,12 +142,16 @@ def normalize_date(value):
 
 
 def get_source_organisation(source):
-    """Map a known source to its organisation."""
+    """Map the original source while preserving synthetic labels."""
 
     source = source.strip()
+    original_source = source.split(
+        " (illustrative source label; synthetic demonstration data)",
+        1
+    )[0].strip()
 
     return SOURCE_ORGANISATIONS.get(
-        source,
+        original_source,
         "Source organisation not specified"
     )
 
