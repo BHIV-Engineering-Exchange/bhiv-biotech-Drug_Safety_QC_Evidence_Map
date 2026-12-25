@@ -1,4 +1,4 @@
-﻿# FAERS Drug Safety Module
+# FAERS Drug Safety Module
 
 ## 1. Purpose
 
@@ -79,11 +79,12 @@ Run the FAERS-specific tests:
 
 Run the complete repository test suite:
 
-    py -m pytest -q
+    py -m pytest -q --import-mode=importlib
 
 Latest verification:
 - FAERS automated tests: 9 passed.
-- Complete repository tests: 48 passed.
+- Complete repository tests in the original repository: 48 passed.
+- Clean-clone verification: 71 repository tests passed; pipeline execution completed using three live OpenFDA reports.
 
 ## 8. Safety and Scientific Limitations
 
@@ -103,8 +104,12 @@ Producer-side FAERS module implementation and initial automated testing are comp
 
 The integrated pipeline has been executed successfully using three live OpenFDA reports.
 
-The complete repository test suite passed with 48 tests.
+The complete repository test suite in the original repository passed with 48 tests. A separate clean-clone verification passed 71 tests using the verified importlib collection mode.
 
 This module does not modify the existing approved evidence schema or existing Day 2/Day 3 workflow.
 
 Further integration or shared-contract changes require authorization from the designated project authority.
+
+﻿
+
+   
