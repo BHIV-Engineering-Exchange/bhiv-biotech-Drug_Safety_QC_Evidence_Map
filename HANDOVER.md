@@ -1,8 +1,8 @@
-# HANDOVER
+﻿# HANDOVER
 
 ## 1. Project
 
-**BHIV Biotech — Drug Safety Evidence Integration Capability**
+**BHIV Biotech â€” Drug Safety Evidence Integration Capability**
 
 **Task ID:** BIOTECH-T3-SHRAVANI-DRUG-SAFETY
 
@@ -310,7 +310,7 @@ No production deployment, live external API integration, clinical validation, or
 
 ---
 
-# 13. Day 3 Execution Results and Domain Review — 23 December 2026
+# 13. Day 3 Execution Results and Domain Review â€” 23 December 2026
 
 ## 13.1 Purpose
 
@@ -451,12 +451,12 @@ Recommended receiving-team actions:
 
 **Human-review queue generation: PASS**
 
-**Traceability contract coverage: PARTIAL — receiving-team review required**
+**Traceability contract coverage: PARTIAL â€” receiving-team review required**
 
 **Production integration and clinical validation: NOT CLAIMED**
 
 Day 3 demonstrates a locally executed, traceable drug safety evidence workflow using synthetic demonstration data. Receiving-team contract review, evidence packaging, and approval of any proposed integration changes remain pending.
-## 13.10 Aman Contract Approval and Final Producer Handover � 23 December 2026
+## 13.10 Aman Contract Approval and Final Producer Handover — 23 December 2026
 
 ### Producer-side contract approval
 
@@ -530,14 +530,14 @@ The `INPUT_OUTPUT_CONTRACT.md` referenced in Aman's reply was not located in the
 
 **File-based input/output: GENERATED AND VERIFIED**
 
-**Automated regression tests: PASS � 39/39**
+**Automated regression tests: PASS — 39/39**
 
 **Receiver-side mapping approval: PENDING**
 
 **Production and clinical validation: NOT CLAIMED**
 
 
-## 13.11 Final Day 3 Evidence Packaging Completion � 23 December 2026
+## 13.11 Final Day 3 Evidence Packaging Completion — 23 December 2026
 
 Producer-side Day 3 implementation, testing, integration execution, output verification, documentation, and screenshot evidence are complete.
 
@@ -560,7 +560,7 @@ FINAL PRODUCER-SIDE DAY 3 STATUS: COMPLETED.
 
 ---
 
-# 14. FAERS Drug Safety Module Handover — 25 December 2026
+# 14. FAERS Drug Safety Module Handover â€” 25 December 2026
 
 ## 14.1 Scope
 
@@ -643,12 +643,12 @@ Recorded verification:
 
 | Test | Result |
 |---|---|
-| FAERS-specific tests | 9 passed |
-| Original repository suite | 48 passed |
-| Clean-clone repository suite | 71 passed |
+| FAERS-specific tests | 19 passed, 4 subtests passed |
+| Original repository suite | 58 passed, 4 subtests passed |
+| Clean-clone repository suite | 71 passed (historical; not rerun against latest corrected state) |
 | Clean-clone pipeline execution | Completed with 3 live reports |
 
-These results refer to the recorded verification runs.
+The FAERS-specific and original repository results above reflect the latest corrected local verification. The clean-clone result is historical and has not been rerun against the latest corrected state.
 
 ## 14.7 Scientific Limitations
 
@@ -703,4 +703,5 @@ The two datasets and their provenance must not be conflated. The FAERS implement
 **Integration readiness documentation:** Added to INTEGRATION.md.
 
 **External integration approvals, dashboard reconciliation, independent acceptance, and formal Day 4 sign-off:** Pending.
+
 

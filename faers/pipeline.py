@@ -44,6 +44,35 @@ def run_faers_pipeline(
 
     # 3. Inspect report versions and duplicate references.
     version_metadata = inspect_report_versions(raw_reports)
+        # 3A. Combine normalization and version review status.
+    if len(normalized_reports) != len(version_metadata):
+        raise ValueError(
+            "Normalized reports and version metadata counts do not match."
+        )
+
+    for normalized, version in zip(
+        normalized_reports,
+        version_metadata
+    ):
+        normalization_flags = normalized.get("review_flags", [])
+        version_flags = version.get("review_flags", [])
+
+        normalized["normalization_review_required"] = (
+            normalized.get("review_required", False)
+        )
+
+        normalized["version_review_required"] = (
+            version.get("review_required", False)
+        )
+
+        normalized["review_flags"] = list(dict.fromkeys(
+            normalization_flags + version_flags
+        ))
+
+        normalized["review_required"] = (
+            normalized["normalization_review_required"]
+            or normalized["version_review_required"]
+        )
 
     # 4. Generate descriptive reporting aggregates.
     analysis_result = generate_descriptive_aggregates(

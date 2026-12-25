@@ -1,4 +1,4 @@
-"""
+﻿"""
 FAERS Data Ingestion Module
 
 Purpose:
@@ -76,11 +76,13 @@ def fetch_faers_reports(limit=10, skip=0, search=None, timeout=DEFAULT_TIMEOUT):
         headers={"User-Agent": "DrugSafetyQCEvidenceMap/1.0"}
     )
 
-    retrieval_timestamp = datetime.now(timezone.utc).isoformat()
+
 
     try:
         with urlopen(request, timeout=timeout) as response:
             raw_response = response.read().decode("utf-8")
+
+        retrieval_timestamp = datetime.now(timezone.utc).isoformat()
 
         payload = json.loads(raw_response)
 
@@ -116,13 +118,19 @@ def fetch_faers_reports(limit=10, skip=0, search=None, timeout=DEFAULT_TIMEOUT):
     if not isinstance(reports, list):
         raise ValueError("OpenFDA response is missing a valid results list.")
 
+    metadata_results = metadata.get("results")
+    if not isinstance(metadata_results, dict):
+        raise ValueError("OpenFDA response contains invalid result metadata.")
+
     return {
         "source": "FDA OpenFDA",
         "source_endpoint": API_URL,
         "retrieval_timestamp": retrieval_timestamp,
+        "request_url": request_url,
+        "raw_response_text": raw_response,
         "query_parameters": parameters,
         "api_last_updated": metadata.get("last_updated"),
-        "total_matching_records": metadata.get("results", {}).get("total"),
+        "total_matching_records": metadata_results.get("total"),
         "records_retrieved": len(reports),
         "reports": reports,
         "limitations": [
@@ -132,3 +140,5 @@ def fetch_faers_reports(limit=10, skip=0, search=None, timeout=DEFAULT_TIMEOUT):
             "Human review is required."
         ]
     }
+
+

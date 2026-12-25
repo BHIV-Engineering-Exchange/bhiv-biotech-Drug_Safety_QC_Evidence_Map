@@ -1,4 +1,4 @@
-# Drug Safety Evidence Integration Contract
+﻿# Drug Safety Evidence Integration Contract
 
 ## 1. Purpose
 
@@ -498,9 +498,9 @@ Latest automated test verification:
 | Canonical normalization | Implemented |
 | Provenance fingerprinting | Implemented |
 | Structural validation | Implemented |
-| Drug/product matching | Implemented — exact normalized matching |
-| Duplicate detection | Implemented — rule-based |
-| Conflict detection | Implemented — rule-based |
+| Drug/product matching | Implemented â€” exact normalized matching |
+| Duplicate detection | Implemented â€” rule-based |
+| Conflict detection | Implemented â€” rule-based |
 | Human-review flagging | Implemented |
 | Structured JSON output | Implemented |
 | Automated testing | 39 tests passed |
@@ -510,7 +510,7 @@ Latest automated test verification:
 **Overall status:** Local Drug Safety Evidence Integration workflow implemented and tested. Further source verification, review, and integration work remains necessary.
 ---
 
-# 19. FAERS Drug Safety Module — Integration Readiness
+# 19. FAERS Drug Safety Module â€” Integration Readiness
 
 ## 19.1 Component Status
 
@@ -605,9 +605,9 @@ Verified results:
 
 | Verification | Result |
 |---|---|
-| FAERS-specific tests | 9 passed |
-| Original repository test suite | 48 passed |
-| Clean-clone repository test suite | 71 passed |
+| FAERS-specific tests | 19 passed, 4 subtests passed |
+| Original repository test suite | 58 passed, 4 subtests passed |
+| Clean-clone repository test suite | 71 passed (historical; not rerun against latest corrected state) |
 | Clean-clone FAERS pipeline execution | Completed with 3 retrieved reports |
 
 These results describe the recorded verification runs, not a claim that every future environment or API request will produce identical live data.
@@ -667,13 +667,14 @@ No production deployment or live BHIV runtime integration is claimed.
 | Descriptive reporting aggregates | Implemented |
 | Human-review queue | Implemented |
 | Structured JSON output | Implemented |
-| FAERS-specific tests | 9 passed |
-| Original repository tests | 48 passed |
-| Clean-clone tests | 71 passed |
+| FAERS-specific tests | 19 passed, 4 subtests passed |
+| Original repository tests | 58 passed, 4 subtests passed |
+| Clean-clone tests | 71 passed (historical; not rerun against latest corrected state) |
 | Dashboard data availability | Verified in JSON output |
 | Dashboard UI reconciliation | Pending |
 | Shared BHIV runtime integration | Not established |
 | Formal Day 4 acceptance | Pending |
 
 **Overall FAERS status:** Producer-side implementation and initial verification completed. Integration readiness is documented; external interface approvals, dashboard reconciliation, and formal acceptance remain outstanding.
+
 
