@@ -557,3 +557,150 @@ Remaining external dependencies:
 No receiver-side schema or mapping changes have been made.
 
 FINAL PRODUCER-SIDE DAY 3 STATUS: COMPLETED.
+
+---
+
+# 14. FAERS Drug Safety Module Handover — 25 December 2026
+
+## 14.1 Scope
+
+A separate `faers/` module was implemented inside the existing Drug Safety QC Evidence Map repository, following the direction to continue in the existing repository.
+
+The module retrieves bounded public FAERS reports through FDA OpenFDA and performs normalization, version handling, descriptive analysis, and human-review flagging.
+
+Existing Day 2 and Day 3 evidence-processing work remains unchanged.
+
+## 14.2 Delivered Files
+
+| File | Purpose |
+|---|---|
+| faers/README.md | Module documentation and run instructions |
+| faers/ingestion.py | OpenFDA data retrieval |
+| faers/normalization.py | Drug and reaction term normalization |
+| faers/version_handling.py | Version and duplicate-reference handling |
+| faers/analysis.py | Descriptive reporting aggregates |
+| faers/review_flags.py | Human-review flags |
+| faers/pipeline.py | End-to-end pipeline |
+| faers/tests/test_faers_modules.py | FAERS automated tests |
+| faers/output/faers_analysis_output.json | Recorded pipeline output |
+
+## 14.3 Data Source and Execution
+
+Source: FDA OpenFDA.
+
+Endpoint:
+
+https://api.fda.gov/drug/event.json
+
+Run from the repository root:
+
+    py -c "from faers.pipeline import run_faers_pipeline; print(run_faers_pipeline(limit=3))"
+
+The pipeline retrieves a bounded batch and generates structured JSON output.
+
+The latest inspected execution retrieved three reports successfully.
+
+## 14.4 Verified Output
+
+Latest inspected output:
+
+| Metric | Result |
+|---|---:|
+| Pipeline status | COMPLETED |
+| Reports retrieved | 3 |
+| Unique report IDs | 3 |
+| Reports requiring human review | 3 |
+| Drug terms | 3 |
+| Reaction terms | 8 |
+
+Drug and reaction frequencies are separate descriptive aggregates.
+
+The output also preserves source metadata, retrieval timestamp, query parameters, report-version information, duplicate references, review flags, and interpretation limitations.
+
+## 14.5 Review Findings
+
+The inspected run contained:
+
+- One missing report-version flag.
+- Two potential duplicate-case-reference flags.
+- Three records requiring human review.
+
+These are review indicators, not confirmed duplicates or confirmed adverse drug reactions.
+
+No automatic clinical decisions, causality determinations, report deletions, or report merging are performed.
+
+## 14.6 Test Results
+
+FAERS-specific tests:
+
+    py -m pytest .\faers\tests\test_faers_modules.py -v
+
+Original repository test suite:
+
+    py -m pytest -q --import-mode=importlib
+
+Recorded verification:
+
+| Test | Result |
+|---|---|
+| FAERS-specific tests | 9 passed |
+| Original repository suite | 48 passed |
+| Clean-clone repository suite | 71 passed |
+| Clean-clone pipeline execution | Completed with 3 live reports |
+
+These results refer to the recorded verification runs.
+
+## 14.7 Scientific Limitations
+
+- FAERS reports are unvalidated spontaneous reports.
+- Report counts do not represent incidence.
+- Reporting frequency does not establish risk.
+- Reports do not establish causality.
+- Drug and reaction frequencies are calculated separately.
+- Potential duplicates require human review.
+- Normalization does not constitute authoritative MedDRA coding.
+- Human review is required for interpretation.
+
+## 14.8 Integration and Ownership Boundaries
+
+Completed by the producer:
+
+- FAERS module implementation.
+- Bounded OpenFDA ingestion.
+- Structured output generation.
+- Automated module testing.
+- Initial clean-clone verification.
+- Documentation of integration readiness.
+
+Outstanding activities:
+
+| Activity | Status / Responsibility |
+|---|---|
+| Receiving interface and contract confirmation | Designated integration authority |
+| Shared BHIV runtime integration | Pending approval and verification |
+| Dashboard UI implementation | UI/UX workstream |
+| Dashboard-to-API reconciliation | UI/UX and integration owners |
+| BIQOS/Bucket integration | Designated platform owners |
+| Independent acceptance verification | Designated reviewer |
+| Formal Day 4 acceptance | Project coordination and relevant owners |
+
+These activities are not claimed as completed by this producer-side handover.
+
+## 14.9 Existing Dataset Provenance Boundary
+
+The original 10-record evidence dataset remains synthetic demonstration data created using ChatGPT.
+
+The separate FAERS module retrieves public OpenFDA reports through its own bounded API workflow.
+
+The two datasets and their provenance must not be conflated. The FAERS implementation does not retroactively authenticate the original synthetic records or close the earlier DEF-005 provenance issue.
+
+## 14.10 Overall Handover Status
+
+**Producer-side FAERS implementation:** Completed.
+
+**Initial automated and clean-clone verification:** Completed, with the recorded results above.
+
+**Integration readiness documentation:** Added to INTEGRATION.md.
+
+**External integration approvals, dashboard reconciliation, independent acceptance, and formal Day 4 sign-off:** Pending.
+

@@ -508,3 +508,172 @@ Latest automated test verification:
 | Production deployment | Not established |
 
 **Overall status:** Local Drug Safety Evidence Integration workflow implemented and tested. Further source verification, review, and integration work remains necessary.
+---
+
+# 19. FAERS Drug Safety Module — Integration Readiness
+
+## 19.1 Component Status
+
+The FAERS module is implemented as an independent component in the existing repository:
+
+`faers/`
+
+It retrieves bounded public adverse-event report data from FDA OpenFDA and performs normalization, report-version handling, descriptive analysis, and human-review flagging.
+
+This component does not modify the existing BHIV_Drug_Safety_Evidence schema or replace the existing synthetic evidence workflow.
+
+## 19.2 Data Source and Retrieval
+
+| Field | Details |
+|---|---|
+| Source | FDA OpenFDA |
+| Dataset | FDA Adverse Event Reporting System (FAERS) |
+| Endpoint | https://api.fda.gov/drug/event.json |
+| Retrieval method | Public API using Python standard library |
+| Retrieval control | Bounded limit and skip parameters |
+| Latest verified run | 2026-12-25 |
+| API last updated in verified output | 2026-10-28 |
+
+The latest inspected run retrieved three reports. The API total matching-record count is not the number retrieved by this run.
+
+## 19.3 Processing Components
+
+| Component | Responsibility |
+|---|---|
+| ingestion.py | Bounded OpenFDA retrieval |
+| normalization.py | Drug and reaction term normalization |
+| version_handling.py | Report-version and potential duplicate-reference handling |
+| analysis.py | Separate descriptive drug and reaction frequencies |
+| review_flags.py | Human-review queue generation |
+| pipeline.py | End-to-end processing |
+| tests/test_faers_modules.py | FAERS-specific automated tests |
+
+## 19.4 Structured Output
+
+The pipeline output contains:
+
+- pipeline_status
+- source_metadata
+- normalized_reports
+- version_metadata
+- descriptive_analysis
+- human_review
+- limitations
+
+The descriptive analysis exposes:
+
+- reports_processed
+- reports_requiring_human_review
+- unique_report_ids
+- drug_term_frequency
+- reaction_term_frequency
+
+Drug and reaction frequencies are calculated separately. No drug-reaction association is inferred.
+
+## 19.5 Human Review and Version Handling
+
+The inspected three-report run produced:
+
+| Check | Result |
+|---|---:|
+| Reports checked | 3 |
+| Reports requiring review | 3 |
+| Missing report-version flags | 1 |
+| Potential duplicate-reference flags | 2 |
+
+Duplicate references are retained for human review. They are not treated as confirmed duplicates, and reports are not automatically deleted or merged.
+
+No automated clinical decisions or causality determinations are made.
+
+## 19.6 Reproducibility
+
+From the repository root:
+
+Run the pipeline:
+
+    py -c "from faers.pipeline import run_faers_pipeline; print(run_faers_pipeline(limit=3))"
+
+Run FAERS-specific tests:
+
+    py -m pytest .\faers\tests\test_faers_modules.py -v
+
+Run the complete repository test suite:
+
+    py -m pytest -q --import-mode=importlib
+
+Verified results:
+
+| Verification | Result |
+|---|---|
+| FAERS-specific tests | 9 passed |
+| Original repository test suite | 48 passed |
+| Clean-clone repository test suite | 71 passed |
+| Clean-clone FAERS pipeline execution | Completed with 3 retrieved reports |
+
+These results describe the recorded verification runs, not a claim that every future environment or API request will produce identical live data.
+
+## 19.7 Dashboard Data Readiness
+
+The module exposes structured aggregates suitable for consumption by a dashboard or another authorized presentation layer.
+
+Available values include:
+
+- Total reports processed.
+- Unique report IDs.
+- Reports requiring human review.
+- Drug-term reporting frequencies.
+- Reaction-term reporting frequencies.
+- Source and retrieval metadata.
+- Review flags and interpretation limitations.
+
+Dashboard implementation belongs to the designated UI/UX workstream.
+
+Dashboard-to-API reconciliation and witnessed UI acceptance have not yet been demonstrated by this producer-side verification.
+
+## 19.8 Scientific and Operational Limitations
+
+1. FAERS reports are spontaneous reports and are not independently validated clinical conclusions.
+2. Report counts do not represent incidence.
+3. Reporting frequency does not establish risk or causality.
+4. Drug and reaction frequencies are calculated separately.
+5. Drug-event associations are not inferred.
+6. Potential duplicate references require human review.
+7. Complete historical report-version tracking is not implemented.
+8. Normalized terms are not equivalent to authoritative MedDRA coding.
+9. Human review is required for interpretation.
+10. The module does not make clinical or regulatory decisions.
+
+## 19.9 Outstanding Integration Dependencies
+
+The following activities remain outside the demonstrated producer-side implementation:
+
+- Confirmation of the receiving service interface and approved data contract.
+- Authorization of any shared-runtime adapter or schema changes.
+- Dashboard-to-service aggregate reconciliation by the responsible UI/UX workstream.
+- BIQOS/Bucket integration through their designated owners and approved interfaces.
+- Independent clean-environment and acceptance verification by the designated reviewer.
+- Formal Day 4 acceptance and handover evidence.
+
+No production deployment or live BHIV runtime integration is claimed.
+
+## 19.10 FAERS Integration Status Summary
+
+| Capability | Status |
+|---|---|
+| OpenFDA bounded ingestion | Implemented and executed |
+| Drug/reaction normalization | Implemented |
+| Report-version handling | Implemented |
+| Potential duplicate-reference flags | Implemented |
+| Descriptive reporting aggregates | Implemented |
+| Human-review queue | Implemented |
+| Structured JSON output | Implemented |
+| FAERS-specific tests | 9 passed |
+| Original repository tests | 48 passed |
+| Clean-clone tests | 71 passed |
+| Dashboard data availability | Verified in JSON output |
+| Dashboard UI reconciliation | Pending |
+| Shared BHIV runtime integration | Not established |
+| Formal Day 4 acceptance | Pending |
+
+**Overall FAERS status:** Producer-side implementation and initial verification completed. Integration readiness is documented; external interface approvals, dashboard reconciliation, and formal acceptance remain outstanding.
+
