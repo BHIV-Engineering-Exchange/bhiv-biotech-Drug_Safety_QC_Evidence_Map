@@ -9,10 +9,10 @@
 - Branch: day2-final-drug-safety-submission
 - Baseline remote commit inspected before current corrections: b61cbaee007e512f08e37ed7c0ed2369399675aa
 - Latest pushed correction-set commit:
-723f819e866e032a53163bef54dfaff5253b515c
+2d25138afd4c07e28907934f577f1712997a7f6e
 
 Commit message:
-Add FAERS regression tests for output consistency and duplicate handling
+Add clean snapshot FAERS and full repository test logs
 
 Repository:
 BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map
@@ -20,7 +20,7 @@ BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map
 Branch:
 day2-final-drug-safety-submission
 
-Note: This identifies the latest pushed correction-set snapshot. Subsequent documentation-only commits, if any, will have their own commit SHA.
+Note: This is the latest pushed evidence commit verified before this reproducibility-record update. This document update will be recorded in a subsequent commit on the same branch.
 
 ## 2. Latest Test Results
 
@@ -40,7 +40,7 @@ Final execution output: faers/output/final_test_results.txt
 
 The latest original repository result after the December 26 corrections is 59 passed, with 4 additional passing subtests.
 
-The separately tested clean-clone snapshot previously reported 71 passed. It has not been rerun against the latest corrected repository state.
+The historical clean-clone snapshot reported 71 passed. The latest pushed GitHub snapshot was subsequently downloaded and tested in a separate clean folder. It reported 82 passed and 4 subtests passed using --import-mode=importlib.
 
 Historical comparison is documented in faers/TEST_COUNT_RECONCILIATION.md. Do not present 71 as the current original-repository count.
 
@@ -73,7 +73,7 @@ The following items have been addressed locally:
 8. Regenerated main and final verification outputs from one retrieval; all three output timestamps and normalized reports match.
 9. Added regression coverage confirming duplicate indicator value '1' alone does not trigger review; a duplicate reference independently triggers review.
 
-These corrections provide local evidence. Independent verification and formal acceptance remain pending.
+These corrections have been pushed to the existing branch and reviewed by Hariom as partially verified. Final acceptance remains pending.
 
 ## 6. SHA-256 Artifact Manifest
 
@@ -82,7 +82,7 @@ These corrections provide local evidence. Independent verification and formal ac
 | faers/output/final_test_results.txt | 8AB13052499F5C8DFB31B18E66FB2D798702029B8DB8DBF6115D8CD8AE3F5356 |
 | faers/output/raw_openfda_evidence.json | 841858976C11F4A3753A90DF3F7086D83689E5C8A3D8689E9F02591B54E9AF00 |
 | faers/REVIEW_STATUS_CORRECTION.md | 87CB1E61640F3D8FEA402AB8C7092412A84213A8E38A7C466D652EE144E8DC96 |
-| faers/TEST_COUNT_RECONCILIATION.md | 32711D44053052A71A05A124EE5F647425587C0977DA0B749E34738EAB37880E |
+| faers/TEST_COUNT_RECONCILIATION.md | F269C5E09132FB655D948218198C408F334C9FDECBAC708C52C88387CC60ECCD |
 | faers/VERSION_DUPLICATE_HANDLING_EVIDENCE.md | AB4BB78C5FA5A7FFDFE841D1A06A188D2A0C01974125CA4D6642447BCCC8F066 |
 | faers/TIMESTAMP_ACCURACY_EVIDENCE.md | 7842E576D6F428875BBA84DF6F5CD55B58BF6522AE016FF37B8E24ACFBE006D5 |
 | faers/tests/test_faers_modules.py | CEE4F3D60A995FEE52BF0EF2DE3EADFD0E16583938356E73AFAE2EC98A2A3FC8 |
@@ -93,7 +93,7 @@ These corrections provide local evidence. Independent verification and formal ac
 | faers/output/faers_analysis_output.json | 4DEA3D64D9234119FC8A477FC8E315E4E5D59C556D47AAE14523E4B04D9F2E5F |
 | faers/output/final_verification.json | 4DEA3D64D9234119FC8A477FC8E315E4E5D59C556D47AAE14523E4B04D9F2E5F |
 
-The reproducibility record's own SHA-256 is calculated separately after this document is finalized to avoid a self-referential hash.
+The reproducibility record's own SHA-256 is maintained separately after the document is finalized.
 
 ## 7. Scientific and Operational Limitations
 
@@ -109,9 +109,20 @@ The reproducibility record's own SHA-256 is calculated separately after this doc
 
 Local implementation and regression testing are complete for the corrections listed above.
 
+Latest clean GitHub snapshot verification:
+- Full repository: 82 passed, 4 subtests passed.
+- FAERS-specific: 20 passed, 4 subtests passed.
+- Execution logs: faers/output/clean_snapshot_full_test_results.txt and faers/output/clean_snapshot_faers_test_results.txt.
+- Evidence commit: 2d25138afd4c07e28907934f577f1712997a7f6e.
+- GitHub Actions workflow/check runs: not found; CI execution remains unverified.
+
 Pending:
-- Upload and verification of the latest local changes on the existing GitHub branch.
-- Independent review by Hariom.
-- Formal acceptance by the responsible project reviewers.
+- Update PR description and investigate mergeable=false.
+- Establish CI workflow execution and preserve workflow evidence.
+- Final independent verification and acceptance by Hariom.
 
 This record documents local execution and evidence. It does not claim independent verification or formal acceptance.
+
+
+
+
