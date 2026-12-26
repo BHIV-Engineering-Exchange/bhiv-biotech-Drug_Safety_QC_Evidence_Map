@@ -148,6 +148,11 @@ class TestFAERSModules(unittest.TestCase):
         mock_ingestion = {
             "source": "FDA OpenFDA",
             "source_endpoint": "https://api.fda.gov/drug/event.json",
+            "request_url": "https://api.fda.gov/drug/event.json?limit=2&skip=0",
+            "raw_response_text": json.dumps({
+                "meta": {"last_updated": "2026-10-28"},
+                "results": reports
+            }),
             "retrieval_timestamp": "2026-12-25T00:00:00+00:00",
             "query_parameters": {"limit": 2, "skip": 0},
             "api_last_updated": "2026-10-28",
@@ -171,6 +176,30 @@ class TestFAERSModules(unittest.TestCase):
 
             with output_path.open("r", encoding="utf-8") as file:
                 output = json.load(file)
+
+            verification_path = output_path.parent / "final_verification.json"
+            raw_evidence_path = output_path.parent / "raw_openfda_evidence.json"
+
+            with verification_path.open("r", encoding="utf-8") as file:
+                verification = json.load(file)
+
+            with raw_evidence_path.open("r", encoding="utf-8") as file:
+                raw_evidence = json.load(file)
+
+        self.assertEqual(
+            output["source_metadata"]["retrieval_timestamp"],
+            verification["source_metadata"]["retrieval_timestamp"]
+        )
+        self.assertEqual(
+            output["source_metadata"]["retrieval_timestamp"],
+            raw_evidence["retrieval_timestamp"]
+        )
+        self.assertEqual(
+            output["normalized_reports"],
+            verification["normalized_reports"]
+        )
+        self.assertEqual(raw_evidence["records_retrieved"], 2)
+        self.assertTrue(raw_evidence["raw_response_sha256"])
 
         self.assertEqual(result["pipeline_status"], "COMPLETED")
 
@@ -314,6 +343,20 @@ class TestFAERSModules(unittest.TestCase):
             "POTENTIAL_DUPLICATE_CASE_REFERENCE",
             result["review_flags"]
         )
+
+    def test_duplicate_indicator_one_alone_does_not_require_review(self):
+        report = {
+            "safetyreportid": "TEST_PREVIOUS_VERSION",
+            "safetyreportversion": "2",
+            "duplicate": "1"
+        }
+
+        result = extract_report_metadata(report)
+
+        self.assertEqual(result["duplicate_indicator"], "1")
+        self.assertIsNone(result["duplicate_reference"])
+        self.assertFalse(result["review_required"])
+        self.assertEqual(result["review_flags"], [])
 
     def test_unexpected_duplicate_indicator_is_flagged(self):
         report = {
