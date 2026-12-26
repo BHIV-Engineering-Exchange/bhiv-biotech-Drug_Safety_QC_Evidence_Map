@@ -82,8 +82,8 @@ Run the complete repository test suite:
     py -m pytest -q --import-mode=importlib
 
 Latest verification:
-- FAERS automated tests: 19 passed, 4 subtests passed.
-- Complete repository tests in the original repository: 58 passed, 4 subtests passed.
+- FAERS automated tests: 20 passed, 4 subtests passed.
+- Complete repository tests in the original repository: 59 passed, 4 subtests passed.
 - Historical clean-clone verification: 71 repository tests passed; this snapshot has not been rerun against the latest corrected state. Pipeline execution completed using three live OpenFDA reports.
 
 ## 8. Safety and Scientific Limitations
