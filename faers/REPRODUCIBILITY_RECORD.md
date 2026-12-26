@@ -20,7 +20,7 @@ BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map
 Branch:
 day2-final-drug-safety-submission
 
-Note: This is the latest pushed evidence commit verified before this reproducibility-record update. This document update will be recorded in a subsequent commit on the same branch.
+Latest pushed CI workflow evidence commit: 1615644c3900bbb329ce40bae33a220dbe57c4e0. This reproducibility-record update will be recorded in a subsequent commit on the same branch.
 
 ## 2. Latest Test Results
 
@@ -107,22 +107,26 @@ The reproducibility record's own SHA-256 is maintained separately after the docu
 
 ## 8. Verification Status
 
-Local implementation and regression testing are complete for the corrections listed above.
-
 Latest clean GitHub snapshot verification:
 - Full repository: 82 passed, 4 subtests passed.
 - FAERS-specific: 20 passed, 4 subtests passed.
 - Execution logs: faers/output/clean_snapshot_full_test_results.txt and faers/output/clean_snapshot_faers_test_results.txt.
-- Evidence commit: 2d25138afd4c07e28907934f577f1712997a7f6e.
-- GitHub Actions workflow/check runs: not found; CI execution remains unverified.
+- Clean snapshot evidence commit: 2d25138afd4c07e28907934f577f1712997a7f6e.
+
+GitHub Actions CI verification:
+- Workflow: Drug Safety Test Suite.
+- Workflow file: .github/workflows/tests.yml.
+- Workflow commit: 1615644c3900bbb329ce40bae33a220dbe57c4e0.
+- Full repository test step: completed successfully.
+- FAERS-specific test step: completed successfully.
+- Checkout, Python setup, pytest installation, and job completion: successful.
+- GitHub Actions run 51932262307: https://github.com/BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map/actions/runs/51932262307
+- GitHub Actions run 51932262480: https://github.com/BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map/actions/runs/51932262480.
 
 Pending:
-- Update PR description and investigate mergeable=false.
-- Establish CI workflow execution and preserve workflow evidence.
+- Confirm PR mergeability status; do not infer mergeability from successful CI.
 - Final independent verification and acceptance by Hariom.
 
-This record documents local execution and evidence. It does not claim independent verification or formal acceptance.
-
-
+This record documents local and GitHub Actions execution evidence. It does not claim independent verification or formal acceptance.
 
 
