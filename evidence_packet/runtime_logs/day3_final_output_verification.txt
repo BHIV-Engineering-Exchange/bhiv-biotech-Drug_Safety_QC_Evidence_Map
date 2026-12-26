@@ -1,0 +1,34 @@
+DAY 3 FINAL OUTPUT VERIFICATION
+Date: 23 December 2026
+
+DELIVERY FILES:
+normalized_evidence_input.json - 10 records
+integrated_evidence_output.json - 10 records
+
+SCHEMA:
+BHIV_Drug_Safety_Evidence v1.0.0
+Producer-side schema approved by Aman.
+
+VERIFICATION:
+Mandatory fields: PASS
+Valid calendar dates: PASS
+Original evidence IDs preserved: PASS
+Unique output evidence IDs: PASS
+Provenance completeness: PASS
+Synthetic-data labels: PASS
+Clinical/regulatory restrictions: PASS
+Human-review queue: 9 items verified
+Safety confirmed: False
+Causality confirmed: False
+Validation errors: 0
+Duplicate results: 0
+Conflict results: 0
+Automated tests: 39 passed
+
+LIMITATIONS:
+All records are synthetic demonstration data.
+INPUT_OUTPUT_CONTRACT.md was not located locally.
+Receiver-side mapping approval remains pending.
+No clinical validation or live external-source retrieval is claimed.
+
+STATUS: PRODUCER-SIDE VERIFICATION PASS

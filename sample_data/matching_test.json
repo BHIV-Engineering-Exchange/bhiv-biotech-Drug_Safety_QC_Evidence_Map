@@ -1,0 +1,15 @@
+{
+    "schema_name": "BHIV_Drug_Safety_Evidence",
+    "schema_version": "1.0.0",
+    "record_count": 2,
+    "records": [
+        {
+            "evidence_id": "TEST-A",
+            "drug_product_identifier": "Drug A"
+        },
+        {
+            "evidence_id": "TEST-AB",
+            "drug_product_identifier": "Drug AB"
+        }
+    ]
+}
