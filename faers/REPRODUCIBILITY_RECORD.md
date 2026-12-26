@@ -8,7 +8,19 @@
 - Repository: BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map
 - Branch: day2-final-drug-safety-submission
 - Baseline remote commit inspected before current corrections: b61cbaee007e512f08e37ed7c0ed2369399675aa
-- Final delivery commit: Pending upload and verification of the current correction set.
+- Latest pushed correction-set commit:
+723f819e866e032a53163bef54dfaff5253b515c
+
+Commit message:
+Add FAERS regression tests for output consistency and duplicate handling
+
+Repository:
+BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map
+
+Branch:
+day2-final-drug-safety-submission
+
+Note: This identifies the latest pushed correction-set snapshot. Subsequent documentation-only commits, if any, will have their own commit SHA.
 
 ## 2. Latest Test Results
 
