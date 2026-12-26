@@ -1,4 +1,4 @@
-﻿# FAERS Verification Evidence Record
+# FAERS Verification Evidence Record
 
 ## 1. Purpose
 
@@ -18,13 +18,13 @@ Module: faers/
 
 | Verification | Latest Result |
 |---|---|
-| FAERS-specific test suite | 19 passed, 4 subtests passed |
-| Complete original repository test suite | 58 passed, 4 subtests passed |
+| FAERS-specific test suite | 20 passed, 4 subtests passed |
+| Complete original repository test suite | 59 passed, 4 subtests passed |
 | Test failures | 0 |
 | Clean-clone historical snapshot | 71 passed; not rerun against the latest corrected state |
 
 Exact execution output:
-- faers/output/reproducibility_test_log.txt
+- faers/output/final_test_results.txt
 
 Detailed test-count history:
 - faers/TEST_COUNT_RECONCILIATION.md
@@ -37,8 +37,8 @@ Reproducibility environment and artifact hashes:
 Raw evidence file:
 - faers/output/raw_openfda_evidence.json
 
-Recorded retrieval timestamp:
-- 2026-12-25T11:29:13.156218+00:00
+Authoritative retrieval timestamp for the regenerated output set:
+- 2026-12-26T06:56:08.286953+00:00
 
 Raw OpenFDA response SHA-256:
 - 5610f74b5e5c4135e779957f9b418c5e4bdf9505a732ea8b140ed157b63d9f6b
@@ -51,25 +51,30 @@ The preserved evidence includes:
 - Parsed response information.
 - Retrieval limitations.
 
+The raw response hash was independently recomputed from the preserved response text.
+
 This OpenFDA retrieval evidence is separate from the synthetic EV001-EV010 demonstration dataset.
 
-## 5. Final Pipeline Output
+## 5. Regenerated Pipeline Outputs
 
-Existing output files:
-- faers/output/final_verification.json
+Output files regenerated from one pipeline execution:
 - faers/output/faers_analysis_output.json
+- faers/output/final_verification.json
+- faers/output/raw_openfda_evidence.json
 
-The recorded pipeline output contains:
+Recorded pipeline details:
+- Pipeline status: COMPLETED
 - Source: FDA OpenFDA
 - Endpoint: https://api.fda.gov/drug/event.json
-- Retrieval date: 25 December 2026
+- Retrieval timestamp: 2026-12-26T06:56:08.286953+00:00
 - Records retrieved: 3
-- Unique report IDs: 3
 - Reports requiring human review: 3
-- Drug terms: 3
-- Reaction terms: 8
 
-These output files are preserved separately from the raw retrieval evidence.
+Verification checks:
+- All three files contain the same retrieval timestamp.
+- The normalized reports in faers_analysis_output.json and final_verification.json match.
+- The raw evidence file preserves the response text and its SHA-256.
+- The regenerated normalized records now reflect the corresponding human-review flags.
 
 ## 6. Hariom Review Corrections and Supporting Evidence
 
@@ -77,9 +82,13 @@ These output files are preserved separately from the raw retrieval evidence.
 
 Normalization and version review flags are combined in the normalized pipeline records.
 
+The regenerated output now shows review_required as true for all three retrieved reports, consistent with the human-review queue.
+
 Evidence:
 - faers/REVIEW_STATUS_CORRECTION.md
 - faers/pipeline.py
+- faers/output/faers_analysis_output.json
+- faers/output/final_verification.json
 - faers/tests/test_faers_modules.py
 
 ### 6.2 Raw source evidence
@@ -91,11 +100,11 @@ Evidence:
 
 ### 6.3 Reproducibility
 
-The Python environment, test commands, test results, and execution log are documented.
+The Python environment, test commands, test results, execution log, retrieval timestamp, and artifact hashes are documented.
 
 Evidence:
 - faers/REPRODUCIBILITY_RECORD.md
-- faers/output/reproducibility_test_log.txt
+- faers/output/final_test_results.txt
 
 ### 6.4 Test-count reconciliation
 
@@ -119,9 +128,11 @@ Evidence:
 
 ### 6.6 Version and duplicate handling
 
-The implementation preserves duplicate indicators and duplicate references separately and flags suspicious or incomplete metadata.
+The implementation preserves duplicate indicators and duplicate references separately.
 
-Records are not automatically deleted or merged.
+A duplicate indicator value of "1" alone does not trigger review. Unexpected indicator values and potential duplicate references are handled through review flags. Records are not automatically deleted or merged.
+
+A regression test verifies that an indicator value of "1" without a duplicate reference does not independently require review.
 
 Evidence:
 - faers/VERSION_DUPLICATE_HANDLING_EVIDENCE.md
@@ -137,6 +148,19 @@ Evidence:
 - faers/ingestion.py
 - faers/tests/test_faers_modules.py
 
+### 6.8 Regenerated output consistency
+
+The pipeline now writes the main analysis output, final verification output, and raw OpenFDA evidence from the same ingestion execution.
+
+A pipeline regression test checks output-file creation, matching timestamps, normalized-report consistency, and raw evidence preservation.
+
+Evidence:
+- faers/pipeline.py
+- faers/tests/test_faers_modules.py
+- faers/output/faers_analysis_output.json
+- faers/output/final_verification.json
+- faers/output/raw_openfda_evidence.json
+
 ## 7. Safety and Interpretation Boundaries
 
 The module:
@@ -148,6 +172,8 @@ The module:
 - Does not automatically delete or merge reports.
 - Does not treat normalized terms as authoritative MedDRA coding.
 - Requires human review of flagged records.
+
+The synthetic EV001-EV010 demonstration dataset remains distinct from the authentic OpenFDA retrieval evidence.
 
 ## 8. Main Evidence Files
 
@@ -162,7 +188,7 @@ The module:
 - faers/output/faers_analysis_output.json
 - faers/output/final_verification.json
 - faers/output/raw_openfda_evidence.json
-- faers/output/reproducibility_test_log.txt
+- faers/output/final_test_results.txt
 - faers/REVIEW_STATUS_CORRECTION.md
 - faers/TEST_COUNT_RECONCILIATION.md
 - faers/VERSION_DUPLICATE_HANDLING_EVIDENCE.md
@@ -187,9 +213,9 @@ Hariom's independent review is still required for:
 Producer-side corrections and local regression testing have been completed.
 
 Latest local test results:
-- FAERS-specific tests: 19 passed, 4 subtests passed.
-- Complete original repository suite: 58 passed, 4 subtests passed.
+- FAERS-specific tests: 20 passed, 4 subtests passed.
+- Complete original repository suite: 59 passed, 4 subtests passed.
 
-The latest changes still require upload and verification on the existing GitHub branch.
+The latest correction set still requires upload and verification on the existing GitHub branch.
 
-Independent verification and formal sprint acceptance remain pending.
+Independent verification, CI confirmation, and formal sprint acceptance remain pending.

@@ -8,6 +8,7 @@ No clinical or causality decisions are made.
 """
 
 import json
+import hashlib
 from pathlib import Path
 
 from faers.ingestion import fetch_faers_reports
@@ -114,6 +115,43 @@ def run_faers_pipeline(
 
     with destination.open("w", encoding="utf-8") as file:
         json.dump(output, file, indent=4, ensure_ascii=False)
+
+    # 8. Save final verification from the same pipeline execution.
+    verification_path = destination.parent / "final_verification.json"
+
+    with verification_path.open("w", encoding="utf-8") as file:
+        json.dump(output, file, indent=4, ensure_ascii=False)
+
+    # 9. Preserve the original OpenFDA response and retrieval metadata.
+    raw_response_text = ingestion_result.get("raw_response_text", "")
+
+    try:
+        raw_response = json.loads(raw_response_text) if raw_response_text else {}
+    except json.JSONDecodeError:
+        raw_response = {}
+
+    raw_evidence = {
+        "evidence_type": "RAW_OPENFDA_API_RESPONSE",
+        "source": ingestion_result["source"],
+        "source_endpoint": ingestion_result["source_endpoint"],
+        "request_url": ingestion_result.get("request_url"),
+        "query_parameters": ingestion_result["query_parameters"],
+        "retrieval_timestamp": ingestion_result["retrieval_timestamp"],
+        "api_last_updated": ingestion_result["api_last_updated"],
+        "total_matching_records": ingestion_result["total_matching_records"],
+        "records_retrieved": ingestion_result["records_retrieved"],
+        "raw_response_sha256": hashlib.sha256(
+            raw_response_text.encode("utf-8")
+        ).hexdigest(),
+        "raw_response_text": raw_response_text,
+        "raw_response": raw_response,
+        "limitations": ingestion_result["limitations"]
+    }
+
+    raw_evidence_path = destination.parent / "raw_openfda_evidence.json"
+
+    with raw_evidence_path.open("w", encoding="utf-8") as file:
+        json.dump(raw_evidence, file, indent=4, ensure_ascii=False)
 
     return {
         "pipeline_status": output["pipeline_status"],
