@@ -643,8 +643,8 @@ Recorded verification:
 
 | Test | Result |
 |---|---|
-| FAERS-specific tests | 19 passed, 4 subtests passed |
-| Original repository suite | 58 passed, 4 subtests passed |
+| FAERS-specific tests | 20 passed, 4 subtests passed |
+| Original repository suite | 59 passed, 4 subtests passed |
 | Clean-clone repository suite | 71 passed (historical; not rerun against latest corrected state) |
 | Clean-clone pipeline execution | Completed with 3 live reports |
 
