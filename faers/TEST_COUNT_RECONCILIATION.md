@@ -117,9 +117,38 @@ Clean snapshot FAERS suite:
 
 ## CI Status
 
-No GitHub Actions workflow directory was found on the inspected branch, and the latest inspected commit reported zero check runs.
+GitHub Actions CI has been successfully verified.
 
-Therefore, automated GitHub CI execution is not verified. Local clean-snapshot test success must not be described as a CI pass.
+- Workflow: Drug Safety Test Suite
+- Workflow file: `.github/workflows/tests.yml`
+- Workflow run ID: `51933076278`
+- Workflow run status: completed
+- Workflow conclusion: success
+- Tested commit: `a0caf94c6cf9d243946f0e339d0f413f2666f894`
+- Job: Run Python Tests — completed successfully.
+
+Individual successful steps:
+- Checkout repository
+- Set up Python
+- Install pytest
+- Run full repository tests
+- Run FAERS-specific tests
+- Job completion and cleanup
+
+Both the full repository test suite and FAERS-specific test suite completed successfully in GitHub Actions.
+
+Workflow execution evidence:
+
+https://github.com/BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map/actions/runs/51933076278
+
+The historical local and clean-snapshot test counts above remain separately identified. CI success is additional verification and does not replace those historical results.
+
+## Acceptance Status
+
+- Historical test-count evidence preserved.
+- Clean-snapshot test logs preserved.
+- GitHub Actions CI successfully verified.
+- Independent reviewer verification and formal acceptance remain subject to Hariom's decision.
 
 ## Acceptance Status
 
