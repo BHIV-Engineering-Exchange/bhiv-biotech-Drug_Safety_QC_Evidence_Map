@@ -1,5 +1,15 @@
 ﻿# FAERS Reproducibility Record
 
+Latest verified PR commit before this documentation update:
+
+a0caf94c6cf9d243946f0e339d0f413f2666f894
+
+Commit message:
+Record successful GitHub Actions CI verification
+
+Repository:
+BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map
+
 ## 1. Execution Environment
 - Operating system: Windows 11
 - Python version: 3.14.7
@@ -8,19 +18,6 @@
 - Repository: BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map
 - Branch: day2-final-drug-safety-submission
 - Baseline remote commit inspected before current corrections: b61cbaee007e512f08e37ed7c0ed2369399675aa
-- Latest pushed correction-set commit:
-2d25138afd4c07e28907934f577f1712997a7f6e
-
-Commit message:
-Add clean snapshot FAERS and full repository test logs
-
-Repository:
-BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map
-
-Branch:
-day2-final-drug-safety-submission
-
-Latest pushed CI workflow evidence commit: 1615644c3900bbb329ce40bae33a220dbe57c4e0. This reproducibility-record update will be recorded in a subsequent commit on the same branch.
 
 ## 2. Latest Test Results
 
@@ -108,25 +105,40 @@ The reproducibility record's own SHA-256 is maintained separately after the docu
 ## 8. Verification Status
 
 Latest clean GitHub snapshot verification:
+
 - Full repository: 82 passed, 4 subtests passed.
 - FAERS-specific: 20 passed, 4 subtests passed.
-- Execution logs: faers/output/clean_snapshot_full_test_results.txt and faers/output/clean_snapshot_faers_test_results.txt.
-- Clean snapshot evidence commit: 2d25138afd4c07e28907934f577f1712997a7f6e.
+- Execution logs:
+  - `faers/output/clean_snapshot_full_test_results.txt`
+  - `faers/output/clean_snapshot_faers_test_results.txt`
+- Clean snapshot evidence commit: `2d25138afd4c07e28907934f577f1712997a7f6e`.
 
-GitHub Actions CI verification:
+Latest GitHub Actions CI verification:
+
 - Workflow: Drug Safety Test Suite.
-- Workflow file: .github/workflows/tests.yml.
-- Workflow commit: 1615644c3900bbb329ce40bae33a220dbe57c4e0.
-- Full repository test step: completed successfully.
-- FAERS-specific test step: completed successfully.
+- Workflow file: `.github/workflows/tests.yml`.
+- Workflow run ID: `51933076278`.
+- Workflow status: completed.
+- Workflow conclusion: success.
+- Tested commit: `a0caf94c6cf9d243946f0e339d0f413f2666f894`.
+- Full repository test step: successful.
+- FAERS-specific test step: successful.
 - Checkout, Python setup, pytest installation, and job completion: successful.
-- GitHub Actions run 51932262307: https://github.com/BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map/actions/runs/51932262307
-- GitHub Actions run 51932262480: https://github.com/BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map/actions/runs/51932262480.
+- Workflow run: https://github.com/BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map/actions/runs/51933076278.
+
+Latest PR status, checked at commit `a0caf94`:
+
+- PR number: 1.
+- State: open.
+- Draft: false.
+- GitHub mergeable: true.
+- GitHub mergeable_state: clean.
+- Base branch: `main`.
+- Head branch: `day2-final-drug-safety-submission`.
 
 Pending:
-- Confirm PR mergeability status; do not infer mergeability from successful CI.
-- Final independent verification and acceptance by Hariom.
 
-This record documents local and GitHub Actions execution evidence. It does not claim independent verification or formal acceptance.
+- Final independent verification and formal acceptance by Hariom.
 
+This record documents local execution, clean-snapshot testing, GitHub Actions CI, and the observed PR status. It does not claim formal acceptance.
 
