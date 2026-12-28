@@ -12,11 +12,11 @@
 
 Latest verified PR commit before this documentation update:
 
-4eb0b804f050c09eaf72646ebfb474ddc7c87d11
+ff3e1483e0de43b5d0e50aa11f21bc6e89e450f4
 
 Commit message:
 
-Finalize FAERS reproducibility and CI verification
+Update FAERS reproducibility record with verified CI and artifact hashes
 
 Repository:
 BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map
@@ -24,7 +24,7 @@ BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map
 Branch:
 day2-final-drug-safety-submission
 
-Latest verified workflow run: 52252196942, testing commit 4eb0b804f050c09eaf72646ebfb474ddc7c87d11. This documentation update will be recorded in a subsequent commit on the same branch.
+Latest verified workflow run: 52278794658, testing commit ff3e1483e0de43b5d0e50aa11f21bc6e89e450f4. An additional successful run on the same commit is 52278787911. This documentation update will be recorded in a subsequent commit on the same branch.
 
 ## 2. Latest Test Results
 
@@ -120,16 +120,16 @@ Latest clean GitHub snapshot verification:
 Latest GitHub Actions CI verification:
 - Workflow: Drug Safety Test Suite.
 - Workflow file: `.github/workflows/tests.yml`.
-- Workflow run ID: 52252196942.
+- Workflow run ID: 52278794658.
 - Workflow status: completed.
 - Workflow conclusion: success.
-- Tested commit: 4eb0b804f050c09eaf72646ebfb474ddc7c87d11.
+- Tested commit: ff3e1483e0de43b5d0e50aa11f21bc6e89e450f4.
 - Full repository test step: successful.
 - FAERS-specific test step: successful.
 - Checkout, Python setup, pytest installation, and job completion: successful.
-- Workflow run: https://github.com/BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map/actions/runs/52252196942.
+- Workflow run: https://github.com/BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map/actions/runs/52278794658.
 
-Latest PR status, checked at commit 4eb0b804:
+Latest PR status, checked at commit ff3e1483:
 - PR number: 1.
 - State: open.
 - Draft: false.
