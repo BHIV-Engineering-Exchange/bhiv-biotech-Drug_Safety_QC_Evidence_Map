@@ -1,4 +1,4 @@
-name: Drug Safety Test Suite
+﻿name: Drug Safety Test Suite
 
 on:
   push:
