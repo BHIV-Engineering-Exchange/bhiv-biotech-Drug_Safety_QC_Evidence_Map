@@ -216,6 +216,14 @@ Latest local test results:
 - FAERS-specific tests: 20 passed, 4 subtests passed.
 - Complete original repository suite: 59 passed, 4 subtests passed.
 
-The latest correction set still requires upload and verification on the existing GitHub branch.
+The implementation correction set is present on the existing GitHub branch at commit:
 
-Independent verification, CI confirmation, and formal sprint acceptance remain pending.
+449072607ccac1bc31c0d27a89fc7bcebeabd43b
+
+Two successful GitHub Actions runs were verified on this commit:
+- 52286454415 — success.
+- 52286447854 — success.
+
+The documentation updates currently being completed locally have not yet been uploaded. They will be submitted together after the final local audit.
+
+Independent H-01 to H-07 report, final H-03 and H-04 closure, and formal sprint acceptance remain pending. Successful CI does not constitute independent reviewer approval.

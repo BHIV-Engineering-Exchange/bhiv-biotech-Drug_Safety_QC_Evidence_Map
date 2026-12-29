@@ -31,7 +31,7 @@ The original-only test was:
 
 `faers/tests/test_faers_modules.py::TestFAERSModules::test_pipeline_combines_normalization_and_version_review_status`
 
-The historical arithmetic was:
+The historical test-collection arithmetic for that earlier snapshot was:
 
 49 + 23 - 1 = 71
 
@@ -79,6 +79,8 @@ The execution logs are preserved in:
 - `faers/output/clean_snapshot_full_test_results.txt`
 - `faers/output/clean_snapshot_faers_test_results.txt`
 
+Both files were independently confirmed to be present in the GitHub branch `day2-final-drug-safety-submission`. They are not currently present in the local original-repository folder.
+
 These logs were uploaded in commit:
 
 `2d25138afd4c07e28907934f577f1712997a7f6e`
@@ -117,14 +119,14 @@ Clean snapshot FAERS suite:
 
 ## CI Status
 
-GitHub Actions CI has been successfully verified.
+GitHub Actions CI has multiple successful verification records on the commits documented below.
 
 - Workflow: Drug Safety Test Suite
 - Workflow file: `.github/workflows/tests.yml`
-- Workflow run ID: `51933076278`
+- Previously verified workflow run ID: `52252196942`
 - Workflow run status: completed
 - Workflow conclusion: success
-- Tested commit: `a0caf94c6cf9d243946f0e339d0f413f2666f894`
+- Tested commit: `4eb0b804f050c09eaf72646ebfb474ddc7c87d11`
 - Job: Run Python Tests — completed successfully.
 
 Individual successful steps:
@@ -138,10 +140,11 @@ Individual successful steps:
 Both the full repository test suite and FAERS-specific test suite completed successfully in GitHub Actions.
 
 Workflow execution evidence:
+https://github.com/BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map/actions/runs/52252196942
 
-https://github.com/BHIV-Engineering-Exchange/bhiv-biotech-Drug_Safety_QC_Evidence_Map/actions/runs/51933076278
+The earlier CI verification (run `51933076278`, commit `a0caf94c6cf9d243946f0e339d0f413f2666f894`) is historical evidence.
 
-The historical local and clean-snapshot test counts above remain separately identified. CI success is additional verification and does not replace those historical results.
+CI success is additional verification and does not replace the separately recorded local and clean-snapshot test results.
 
 ## Acceptance Status
 
@@ -150,10 +153,72 @@ The historical local and clean-snapshot test counts above remain separately iden
 - GitHub Actions CI successfully verified.
 - Independent reviewer verification and formal acceptance remain subject to Hariom's decision.
 
-## Acceptance Status
 
-Producer-side test evidence has been updated and preserved.
 
-Clean-snapshot tests passed, and their execution logs are committed to the existing branch.
+## Additional Verification — 2026-12-28
 
-Independent reviewer verification and formal acceptance remain subject to Hariom's decision.
+### Fresh Local Repository Test
+
+Command:
+
+`py -m pytest -q --import-mode=importlib`
+
+Result:
+
+- 59 passed.
+- 4 subtests passed.
+- 0 failures.
+- Execution time: 0.87 seconds.
+- Environment: Local original repository, Windows 11, Python 3.14.7, pytest 9.1.1.
+
+This is a fresh local verification performed on 2026-12-28. The previously recorded 2026-12-26 test logs remain unchanged.
+
+### Latest GitHub CI Verification
+
+The following successful GitHub Actions runs were verified on commit:
+
+`449072607ccac1bc31c0d27a89fc7bcebeabd43b`
+
+- Workflow run `52286454415` — success.
+- Workflow run `52286447854` — success.
+
+These runs provide CI verification for the recorded commit. They are separate from the local test execution above.
+
+### Acceptance Boundary
+
+- Local repository tests: passed.
+- Latest clean GitHub snapshot tests: 82 passed, 4 subtests passed.
+- Latest recorded GitHub CI runs: successful.
+- Independent H-01 to H-07 report: pending.
+- Final H-03 and H-04 closure: pending reviewer confirmation.
+- Formal acceptance: pending Hariom's decision.
+## Additional Local Verification - 2026-12-29
+
+The original local repository test suites were executed again on 29 December 2026.
+
+### FAERS-Specific Tests
+
+- Tests passed: 20
+- Subtests passed: 4
+- Failures: 0
+- Execution time: 0.93 seconds.
+
+### Complete Repository Tests
+
+- Tests passed: 59
+- Subtests passed: 4
+- Failures: 0
+- Execution time: 1.12 seconds.
+
+### Reconciliation
+
+The latest local results remain:
+- FAERS-specific: 20 passed, 4 subtests passed.
+- Complete repository: 59 passed, 4 subtests passed.
+
+The historical clean GitHub snapshot result of 82 passed, with 4 subtests, remains a separate result from a different repository snapshot.
+
+The successful GitHub Actions runs documented above apply to commit `449072607ccac1bc31c0d27a89fc7bcebeabd43b`. They do not establish CI verification of subsequent unuploaded local changes.
+
+Independent reviewer verification and formal sprint acceptance remain pending.
+

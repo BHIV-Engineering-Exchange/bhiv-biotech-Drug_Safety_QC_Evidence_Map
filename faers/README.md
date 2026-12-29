@@ -55,7 +55,7 @@ The generated JSON output includes:
 - Human-review queue.
 - Scientific and interpretation limitations.
 
-Full raw reports are not included in the saved output.
+Full raw reports are not included in the main analysis output. The separate faers/output/raw_openfda_evidence.json artifact preserves the raw API response text and retrieval metadata for reproducibility.
 
 ## 6. Data Integrity
 
@@ -84,6 +84,7 @@ Run the complete repository test suite:
 Latest verification:
 - FAERS automated tests: 20 passed, 4 subtests passed.
 - Complete repository tests in the original repository: 59 passed, 4 subtests passed.
+- Latest clean GitHub snapshot: 82 passed, 4 subtests passed, verified against commit 449072607ccac1bc31c0d27a89fc7bcebeabd43b; GitHub Actions checks succeeded.
 - Historical clean-clone verification: 71 repository tests passed; this snapshot has not been rerun against the latest corrected state. Pipeline execution completed using three live OpenFDA reports.
 
 ## 8. Safety and Scientific Limitations
@@ -100,12 +101,21 @@ Latest verification:
 
 ## 9. Development Status
 
-Producer-side FAERS module implementation and initial automated testing are completed.
+Producer-side FAERS module implementation and automated testing are completed. Independent verification and formal sprint acceptance remain pending.
 
 The integrated pipeline has been executed successfully using three live OpenFDA reports.
 
 Historical verification: the original repository test suite previously passed 48 tests, and a separate clean-clone snapshot passed 71 tests using the verified importlib collection mode. These are historical results; the clean clone has not been rerun against the latest corrected state. The latest original-repository result is documented above.
 
+Latest implementation commit:
+- Commit: 449072607ccac1bc31c0d27a89fc7bcebeabd43b
+- Two GitHub Actions runs on this commit succeeded: 52286454415 and 52286447854.
+
+Outstanding review and acceptance:
+- Independent H-01 to H-07 verification report: pending.
+- Final H-03 and H-04 closure: pending reviewer confirmation.
+- Formal sprint acceptance: pending.
+- Successful tests and CI checks do not constitute independent review or formal acceptance.
 This module does not modify the existing approved evidence schema or existing Day 2/Day 3 workflow.
 
 Further integration or shared-contract changes require authorization from the designated project authority.
