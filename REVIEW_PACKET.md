@@ -1325,7 +1325,7 @@ This is the verified baseline result for the existing suite. No new Day 3 automa
 | Clinical validation | NOT CLAIMED |
 
 **Overall Day 3 status:** Local representative execution and structured output generation completed. Receiving-team review, contract agreement, and final evidence packaging remain pending.
-## 17.12 Approved Producer Contract and Final Delivery Update — 23 December 2026
+## 17.12 Approved Producer Contract and Final Delivery Update ï¿½ 23 December 2026
 
 Aman has approved `BHIV_Drug_Safety_Evidence v1.0.0` as the producer-side input contract.
 
@@ -1381,7 +1381,7 @@ The nine review items are not confirmed safety signals. No clinical safety or ca
 | Usage restrictions | PASS |
 | Approved input file | GENERATED AND VERIFIED |
 | Integrated output file | GENERATED AND VERIFIED |
-| Regression tests | PASS — 39/39 |
+| Regression tests | PASS ï¿½ 39/39 |
 | Producer-side contract questions | RESOLVED |
 | Receiver-side mapping approval | PENDING |
 | Screenshots | NOT YET PROVIDED |
@@ -1397,7 +1397,7 @@ The producer schema remains unchanged. No receiver-side mapping changes have bee
 The remaining dependencies are receiver-side mapping approval, confirmation of the authoritative wrapper specification, and completion of requested evidence packaging.
 
 
-## 17.13 Final Evidence Packaging Update — 23 December 2026
+## 17.13 Final Evidence Packaging Update ï¿½ 23 December 2026
 
 The producer-side Day 3 evidence package has now been generated and verified.
 
@@ -1416,7 +1416,7 @@ Remaining:
 
 Updated status: Producer-side evidence packaging completed except for screenshots.
 
-## 17.14 Screenshot Evidence Completion — 23 December 2026
+## 17.14 Screenshot Evidence Completion ï¿½ 23 December 2026
 
 The three Day 3 screenshots have now been captured and saved in evidence_packet/screenshots/.
 
@@ -1427,3 +1427,92 @@ The three Day 3 screenshots have now been captured and saved in evidence_packet/
 All three files were verified to exist and have non-zero file sizes.
 
 Updated status: Screenshot evidence completed. Producer-side Day 3 evidence packaging is complete, subject to the outstanding external contract-document confirmation and receiver-side mapping approval.
+## 17.15 Current Repository Review Status â€” 29 December 2026
+
+### 1. Producer-Side Day 3 Completion
+
+- Producer schema `BHIV_Drug_Safety_Evidence` v1.0.0 approved by Aman.
+- Normalized input and integrated output generated and verified.
+- All 10 synthetic demonstration records preserved.
+- Validation results: 10.
+- Duplicate results: 0.
+- Conflict results: 0.
+- Human-review items: 9.
+- Drug A matching: EXACT_MATCH.
+- Synthetic-data labels and usage restrictions verified.
+- Producer-side automated tests: 39 passed.
+
+### 2. FAERS/OpenFDA Implementation
+
+The separate `faers/` module implements:
+
+- Bounded FDA OpenFDA drug-event API ingestion.
+- Drug and reaction normalization.
+- Report-version handling.
+- Potential duplicate identification.
+- Descriptive reporting analysis.
+- Human-review flag generation.
+- Structured JSON output.
+- Raw API response preservation and retrieval metadata.
+
+Latest documented bounded retrieval:
+- Retrieved reports: 3.
+- Query limit: 3.
+- Query offset: 0.
+- One report with a missing report-version value.
+- Two potential duplicate references.
+- All three reports require human review.
+
+### 3. Current Automated Test Results
+
+| Test suite | Result |
+|---|---|
+| FAERS-specific tests | 20 passed, 4 subtests passed |
+| Full local repository tests | 59 passed, 4 subtests passed |
+| Previously verified GitHub snapshot | 82 passed, 4 subtests passed |
+
+The GitHub snapshot results relate to commit `4490726`. They do not establish CI success for current unuploaded local changes.
+
+### 4. Supporting Screenshots
+
+Six screenshots are available under `evidence_packet/screenshots/`:
+
+**Day 3 producer evidence**
+1. `day3_final_test_result.png`
+2. `day3_approved_contract_integration.png`
+3. `day3_final_delivery_files.png`
+
+**FAERS evidence**
+4. `faers_final_verification.png`
+5. `faers_raw_source_metadata.png`
+6. `faers_tests_final.png`
+
+### 5. Outstanding Review Dependencies
+
+| Requirement | Current status |
+|---|---|
+| Producer contract approval | APPROVED BY AMAN |
+| Producer Day 3 implementation | COMPLETED |
+| FAERS local implementation | COMPLETED |
+| Local automated tests | PASS |
+| Genuine upstream provenance for 10 synthetic records | NOT AVAILABLE |
+| DEF-005 | OPEN |
+| Receiver-side mapping approval | PENDING |
+| Formal schema-owner approval | PENDING |
+| Authoritative receiver wrapper confirmation | PENDING |
+| Independent FAERS H-01â€“H-07 verification report | PENDING |
+| H-03/H-04 closure | PENDING |
+| Formal sprint acceptance | PENDING |
+| Wider BHIV runtime integration and witnessed product acceptance | PENDING |
+
+### 6. Verification Boundaries
+
+The synthetic producer dataset and externally retrieved OpenFDA reports are separate evidence sources.
+
+No genuine upstream provenance is available for the 10 synthetic records. Source URLs, underlying datasets, retrieval methods and transformation histories must not be fabricated. DEF-005 therefore remains open.
+
+Producer contract approval does not authorize receiver-side schema changes. No receiver adapter or schema modification has been implemented.
+
+Successful automated tests do not constitute independent verification, clinical validation, production deployment or formal sprint acceptance.
+
+**Current review conclusion:** Producer-side Day 3 work and local FAERS implementation are completed and tested. Outstanding external approvals, independent verification and formal sprint acceptance remain open.

@@ -68,7 +68,7 @@ Dataset classification: Documented.
 Schema modification: Not performed.
 Approval-dependent integration changes: Pending.
 
-## 9. Aman Contract Confirmation and Updated Assessment — 23 December 2026
+## 9. Aman Contract Confirmation and Updated Assessment - 23 December 2026
 
 Aman has confirmed that BHIV_Drug_Safety_Evidence v1.0.0 is acceptable as the producer-side input contract. The following decisions supersede the earlier pending assessments in Sections 2 and 6.
 
@@ -120,4 +120,24 @@ Producer input/output files: Generated and verified.
 Receiver-side mapping approval: Pending.
 
 Clinical validation and production deployment: Not performed.
+## 10. Current Metadata and Provenance Status â€” 29 December 2026
 
+This section supersedes earlier pending producer-side metadata assessments.
+
+| Requirement | Current status |
+|---|---|
+| Producer schema v1.0.0 | APPROVED BY AMAN |
+| Producer-side metadata requirements | RESOLVED |
+| Nested provenance representation | IMPLEMENTED |
+| Synthetic-data labelling | IMPLEMENTED AND VERIFIED |
+| Producer-side JSON exchange | APPROVED |
+| Genuine upstream provenance for the 10 synthetic records | NOT AVAILABLE |
+| DEF-005 | OPEN |
+| Receiver-side mapping approval | PENDING |
+| Formal receiver/schema-owner approval | PENDING |
+
+The 10 producer records remain synthetic demonstration data. No genuine upstream source URLs, underlying datasets, retrieval methods or transformation histories are available for these records. These details must not be fabricated.
+
+The producer contract approval does not close DEF-005 or authorize receiver-side mapping changes.
+
+No receiver-side adapter or schema modification has been implemented.

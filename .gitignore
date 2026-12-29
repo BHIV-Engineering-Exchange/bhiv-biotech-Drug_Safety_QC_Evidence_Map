@@ -1,14 +1,29 @@
+﻿# Python cache files
 __pycache__/
 *.py[cod]
+
+# Virtual environments
 .venv/
 venv/
 env/
+
+# Pytest cache
 .pytest_cache/
+
+# Coverage and test cache
 .coverage
 htmlcov/
+
+# IDE and operating-system files
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Temporary files
 *.tmp
 *.bak
+
+# Historical development backups
+*backup*
+*_before_FAERS_appendix.md

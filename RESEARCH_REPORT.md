@@ -1442,3 +1442,73 @@ Human review and qualified scientific assessment remain necessary.
 The project has progressed from a basic evidence-tracking prototype to a locally tested, structured evidence-processing workflow with normalization, provenance, validation, duplicate/conflict checks, matching, and human-review support.
 
 Further development should prioritize authenticated source data, approved schema mappings, external source integration, stronger validation, and qualified human review.
+## 33.7 FAERS/OpenFDA Research and Implementation Update — 29 December 2026
+
+The project has been extended with a separate FAERS processing workflow using the FDA OpenFDA drug-event API.
+
+### External Data Retrieval
+
+A bounded API retrieval was performed and documented.
+
+| Retrieval detail | Recorded value |
+|---|---|
+| Source | FDA OpenFDA |
+| API resource | Drug-event endpoint |
+| Query limit | 3 |
+| Query offset | 0 |
+| Retrieved reports | 3 |
+| Retrieval date | 26 December 2026 |
+| API last-updated date | 28 October 2026 |
+
+The raw API response and retrieval metadata are preserved in `faers/output/raw_openfda_evidence.json`.
+
+### Processing Capabilities
+
+The FAERS workflow implements:
+
+- Bounded external API ingestion.
+- Drug and reaction terminology normalization.
+- Report-version handling.
+- Potential duplicate identification.
+- Descriptive reporting analysis.
+- Human-review flag generation.
+- Structured JSON output.
+
+### Recorded Processing Observations
+
+- Three reports were processed.
+- One report had a missing report-version value.
+- Two potential duplicate references were identified.
+- All three reports were flagged for human review.
+
+These are observations from a small retrieved sample. They do not establish population incidence, drug-related risk, causality or clinical significance.
+
+### Automated Testing
+
+Latest recorded local test results:
+
+- FAERS-specific suite: 20 passed, 4 subtests passed.
+- Full repository suite: 59 passed, 4 subtests passed.
+
+### Updated Research Limitations
+
+The FAERS workflow provides access to externally retrieved spontaneous adverse-event reports. Such reports are not independently verified clinical evidence and cannot establish causality or incidence.
+
+The original EV001–EV010 dataset remains synthetic demonstration data. It is separate from the retrieved OpenFDA reports.
+
+The project does not claim:
+- Independent scientific authentication of all reports.
+- Formal statistical signal detection or validated safety conclusions.
+- Clinical causality determination.
+- Production deployment.
+- Regulatory approval.
+
+### Outstanding Research and Integration Requirements
+
+- Independent FAERS verification remains pending.
+- Receiver-side mapping and formal schema-owner approval remain pending.
+- The `REAL_WORLD` compatibility blocker remains unresolved.
+- DEF-005 remains open because genuine upstream provenance for the 10 synthetic records is unavailable.
+- Formal sprint acceptance and wider runtime integration remain pending.
+
+**Updated research status:** A locally implemented and tested evidence-processing workflow now includes bounded external FAERS/OpenFDA retrieval. Independent verification, approved receiver integration and qualified scientific interpretation remain necessary.

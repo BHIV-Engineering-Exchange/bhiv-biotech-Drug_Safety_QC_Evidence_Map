@@ -738,125 +738,247 @@ Known limitation:
 The current conflict detector is intentionally conservative and only identifies explicitly opposing observations within comparable evidence types. Scientific interpretation of conflicting evidence remains outside the automated system and requires human review.
 ---
 
-# 20. Latest Current-State Verification — 22 December 2026
+# 20. Latest Current-State Verification — 29 December 2026
 
-This section provides the latest verified implementation status. It supersedes outdated status counts and implementation claims in earlier historical sections. Earlier audit and development records are retained for traceability.
+This section records the latest available local implementation, testing, evidence, and review status. It supersedes outdated current-status counts and completion statements in earlier sections. Historical development and verification records are retained for traceability.
 
 ## 20.1 Latest Automated Testing
 
-Latest complete test execution:
+The latest local test executions produced the following results:
+
+**FAERS-specific test suite**
 
 Command:
 
-`py -m pytest -v`
+`py -m pytest .\faers\tests\test_faers_modules.py -q`
 
 Results:
 
-- Tests collected: 39
-- Tests passed: 39
-- Tests failed: 0
+- Tests passed: 20
+- Subtests passed: 4
+- Test failures: 0
 
-**Current automated test status: 39/39 PASS**
+**Full repository test suite**
 
-The earlier 23/23 result is retained as a historical test baseline.
+Command:
 
-## 20.2 Latest Day 2 Integration Results
+`py -m pytest -q`
 
-Input:
+Results:
 
-`evidence_packet/day2_provenance_validation.json`
+- Tests passed: 59
+- Subtests passed: 4
+- Test failures: 0
 
-Output:
+**Latest local full-suite status: PASS — 59 passed, 4 subtests passed.**
 
-`evidence_packet/day2_integrated_evidence_output.json`
+These results demonstrate the tested software behaviours. They do not establish scientific authenticity, clinical validity, independent verification, or regulatory acceptance.
 
-Verified results:
+Historical test counts, including 39/39, are retained in their respective records and must not be confused with the latest test execution.
+
+## 20.2 Producer-Side Drug Safety Evidence Integration
+
+The producer-side evidence workflow uses the approved contract:
+
+`BHIV_Drug_Safety_Evidence` version `1.0.0`.
+
+Aman approved the producer-side contract.
+
+The Day 3 producer output includes:
+
+- `evidence_packet/outputs/normalized_evidence_input.json`
+- `evidence_packet/outputs/integrated_evidence_output.json`
+
+The integration preserves the 10 evidence record identifiers, EV001–EV010, and their provenance structures.
+
+The latest recorded integration results include:
 
 | Measurement | Result |
 |---|---:|
-| Input records | 10 |
+| Evidence records | 10 |
 | Structural validation results | 10 |
-| Invalid records | 0 |
 | Duplicate results | 0 |
 | Conflict results | 0 |
 | Human-review items | 9 |
 | Drug A matching | EXACT_MATCH |
 
-Original validation statuses preserved:
+The dataset remains synthetic demonstration data created using ChatGPT. It has not been independently authenticated against the external sources named in its source labels.
 
-- Validated: 5
-- Needs Review: 1
-- Incomplete: 2
-- Unverified: 1
-- Conflicting: 1
+The producer-side contract approval does not establish approval of the receiver-side mapping or authenticate the underlying evidence.
 
-Structural validation does not establish scientific validity or source authenticity.
+## 20.3 Synthetic Dataset and Provenance Limitations
 
-## 20.3 Dataset Authenticity
+The original `sample_data/evidence_records.csv` contains 10 synthetic demonstration records.
 
-The supplied `sample_data/evidence_records.csv` contains 10 synthetic demonstration records created using ChatGPT.
+The dataset is explicitly labelled as synthetic in its source and supporting documentation fields.
 
-The dataset has not been independently authenticated against the external sources named in its source labels.
+No genuine upstream source artifacts or independently verifiable source records have been established for these 10 records.
 
-The SHA-256 fingerprint identifies the exact CSV file contents. It does not authenticate the evidence or prove that the records originated from the named sources.
+Consequently:
 
-## 20.4 Multi-Source Processing Clarification
+- Genuine source URLs are unavailable.
+- Underlying external datasets have not been independently established.
+- Retrieval methods for the synthetic records cannot be represented as actual external retrieval.
+- The records must not be presented as genuine FAERS, AEMS, PubMed, DailyMed, ClinicalTrials.gov, or laboratory evidence.
 
-The implementation supports structured representation and normalization of records carrying different source labels.
+DEF-005 remains OPEN pending genuine upstream provenance artifacts or an alternative closure explicitly approved by the responsible authority.
 
-However:
+No missing provenance information should be fabricated or inferred.
 
-- The current input is one CSV file.
-- No live external source connectors have been established by this workflow.
-- No independent retrieval from FAERS/AEMS, PubMed, DailyMed, ClinicalTrials.gov, or laboratory systems has been demonstrated.
+The SHA-256 fingerprint identifies the exact file contents. It does not authenticate the underlying evidence or establish its scientific validity.
 
-Therefore, this implementation should be described as local evidence normalization and integration using a multi-source evidence representation, not as verified live multi-source ingestion.
+## 20.4 FAERS OpenFDA Ingestion and Processing
+
+The separate `faers/` module implements a bounded retrieval and processing workflow using the FDA OpenFDA drug-event endpoint.
+
+Endpoint:
+
+`https://api.fda.gov/drug/event.json`
+
+The latest recorded bounded retrieval was performed on:
+
+`2026-12-26T06:56:08.286953+00:00`
+
+The recorded retrieval returned three reports.
+
+The raw response is retained at:
+
+`faers/output/raw_openfda_evidence.json`
+
+Evidence type:
+
+`RAW_OPENFDA_API_RESPONSE`
+
+The recorded raw response SHA-256 fingerprint is:
+
+`841858976C11F4A3753A90DF3F7086D83689E5C8A3D8689E9F02591B54E9AF00`
+
+The FAERS processing workflow includes:
+
+- Bounded OpenFDA retrieval.
+- Raw response preservation.
+- Evidence normalization.
+- Report-version handling.
+- Potential duplicate-reference handling.
+- Descriptive evidence analysis.
+- Human-review flag generation.
+- Reproducibility and output verification.
+
+The recorded processing results include three normalized reports, one missing report version, two potential duplicate references, and three records requiring human review.
+
+These are descriptive processing results, not clinical conclusions.
+
+FAERS reports are unvalidated. They do not establish causality, report counts do not represent incidence, and human review is required.
+
+The raw response and generated analysis outputs are retained as evidence of the recorded retrieval and processing workflow. This does not establish production deployment or continuous external-source connectivity.
 
 ## 20.5 Current Component Status
 
 | Capability | Current status |
 |---|---|
 | Original CSV tracker | Implemented |
-| CSV header validation | Implemented and tested |
-| Date and review-flag validation | Implemented and tested |
-| Canonical schema | Implemented, version 1.0.0 |
+| CSV header and date validation | Implemented and tested |
+| Canonical evidence schema | Implemented |
 | Evidence normalization | Implemented and tested |
 | Provenance field preservation | Implemented and tested |
 | SHA-256 file fingerprinting | Implemented and tested |
-| Drug/product matching | Implemented; exact normalized matching |
+| Drug/product matching | Implemented and tested |
 | Structural evidence validation | Implemented and tested |
 | Duplicate detection | Implemented and tested |
 | Conflict detection | Implemented and tested |
 | Human-review flagging | Implemented and tested |
-| Structured JSON integration output | Generated and verified |
-| Automated tests | 39/39 passed |
-| Live external API ingestion | Not established |
+| Producer-side v1.0.0 contract integration | Implemented; contract approved |
+| Day 3 producer outputs | Generated and retained |
+| FAERS OpenFDA bounded ingestion | Implemented and executed |
+| FAERS normalization and version handling | Implemented and tested |
+| FAERS descriptive analysis | Implemented and tested |
+| FAERS human-review flags | Implemented and tested |
+| FAERS raw evidence preservation | Completed for recorded retrieval |
+| FAERS-specific automated tests | 20 passed, 4 subtests passed |
+| Full repository automated tests | 59 passed, 4 subtests passed |
+| GitHub Actions verification | Successful runs recorded on commit `449072607ccac1bc31c0d27a89fc7bcebeabd43b` |
+| Screenshot evidence | Captured and retained |
+| Independent FAERS verification | Pending |
+| Formal sprint acceptance | Pending |
 | Production deployment | Not performed or verified |
-| Screenshot evidence | Pending final capture |
 
-## 20.6 Evidence Packet Status
+## 20.6 Receiver-Side Mapping and Approval Status
 
-The project contains an evidence packet structure and generated local processing outputs.
+The proposed FAERS-to-`EvidenceRecord` v1.1 mapping has undergone technical review by Gauri.
 
-The following still require final verification:
+Current status:
 
-- Screenshot evidence
-- Consistency of packaged documentation and generated outputs
-- Completeness of the final requirement audit
-- Final submission-readiness review
+**TECHNICAL REVIEW COMPLETED — FORMAL SCHEMA-OWNER APPROVAL PENDING.**
 
-Existing folders or placeholder documentation must not be treated as proof of live API execution or production deployment.
+The documented mapping includes a compatibility blocker involving the `REAL_WORLD` evidence type, which is required by the proposed mapping but currently rejected by the AYUSHMAN receiver validation.
 
-## 20.7 Current Overall Status
+The `evidence_type` free-text mapping also requires the relevant sign-off.
 
-**Day 2 implementation:** Completed locally.
+No receiver-side schema modification or integration adapter implementation has been authorized pending the required approvals.
 
-**Automated testing:** 39/39 PASS.
+Technical review completion must not be represented as formal schema-owner approval.
 
-**Documentation:** Updated across README, INTEGRATION, REVIEW_PACKET, TEST_RESULTS, CHANGELOG, and HANDOVER.
+## 20.7 Independent Verification and Acceptance
 
-**Final submission preparation:** In progress.
+The available implementation evidence includes local test results, recorded OpenFDA retrieval outputs, reproducibility records, screenshots, and successful GitHub Actions runs.
 
-The project demonstrates local evidence processing, normalization, structural validation, matching, duplicate/conflict checks, human-review flagging, and structured output.
+However, automated tests and CI results are not substitutes for independent verification.
 
-It does not establish clinical causality, scientific authentication, regulatory approval, live external API integration, or production deployment.
+The following remain pending:
+
+- Independent FAERS H-01–H-07 verification report.
+- Closure of the H-03 and H-04 partial-verification items.
+- Formal sprint acceptance.
+- DEF-005 provenance closure.
+- Formal receiver-side mapping approval.
+- Resolution of the documented `REAL_WORLD` compatibility blocker.
+- Wider runtime integration and witnessed product acceptance.
+
+Previously communicated verification statuses must not be represented as independently reproduced findings until the corresponding independent evidence is available.
+
+## 20.8 Evidence Packet and Documentation Status
+
+The repository contains producer-side evidence packets, FAERS source and processing outputs, test records, reproducibility documentation, mapping-review documents, and screenshots.
+
+The current screenshot evidence includes:
+
+- `day3_approved_contract_integration.png`
+- `day3_final_delivery_files.png`
+- `day3_final_test_result.png`
+- `faers_final_verification.png`
+- `faers_raw_source_metadata.png`
+- `faers_tests_final.png`
+
+The local documentation and evidence packet are undergoing final consistency and submission-readiness auditing.
+
+Successful local testing and existing CI records do not establish that all current local changes have been uploaded or that the latest local state has passed GitHub Actions.
+
+Final upload and post-upload CI verification remain separate steps.
+
+## 20.9 Current Overall Status
+
+**Original Day 2 implementation:** Completed.
+
+**Day 3 producer-side implementation:** Completed locally; producer contract approved.
+
+**FAERS producer-side implementation:** Implemented and locally tested.
+
+**Latest full repository testing:** 59 passed, 4 subtests passed.
+
+**FAERS-specific testing:** 20 passed, 4 subtests passed.
+
+**Recorded GitHub Actions verification:** Successful on the documented commit.
+
+**Synthetic dataset provenance:** Unresolved; DEF-005 remains OPEN.
+
+**FAERS independent verification:** Pending.
+
+**Receiver-side mapping approval:** Pending.
+
+**Formal sprint acceptance:** Pending.
+
+**Final documentation and evidence audit:** In progress.
+
+The repository demonstrates local evidence processing, synthetic producer-side evidence integration, bounded OpenFDA retrieval, normalization, structural validation, duplicate and conflict checks, descriptive analysis, human-review flagging, and structured output generation.
+
+It does not establish clinical causality, scientific authentication of synthetic records, regulatory approval, formal independent verification, or production deployment.

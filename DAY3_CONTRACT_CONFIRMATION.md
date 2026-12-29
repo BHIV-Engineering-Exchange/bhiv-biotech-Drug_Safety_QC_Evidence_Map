@@ -93,7 +93,7 @@ Production integration: Not claimed.
 
 Obtain written confirmation of the input/output contract and approved mapping requirements before implementing any contract-dependent changes.
 
-## 9. Written Producer Contract Approval and Day 3 Completion — 23 December 2026
+## 9. Written Producer Contract Approval and Day 3 Completion - 23 December 2026
 
 ### 9.1 Approval Received from Aman
 
@@ -171,7 +171,7 @@ Live API integration: NOT CLAIMED.
 Production deployment: NOT CLAIMED.
 
 
-## 10. Final Evidence Packaging Confirmation — 23 December 2026
+## 10. Final Evidence Packaging Confirmation - 23 December 2026
 
 Producer-side Day 3 execution and evidence packaging are complete.
 
@@ -192,3 +192,24 @@ Outstanding external dependencies:
 No receiver-side schema or mapping changes have been made.
 
 FINAL PRODUCER-SIDE STATUS: COMPLETED.
+## 11. Current Contract and Approval Status â€” 29 December 2026
+
+This section supersedes earlier pending producer-contract statements.
+
+| Item | Current status |
+|---|---|
+| Producer schema `BHIV_Drug_Safety_Evidence` v1.0.0 | APPROVED BY AMAN |
+| Producer-side file-based JSON exchange | APPROVED |
+| Producer input/output execution | COMPLETED |
+| Synthetic-data labelling and provenance preservation | VERIFIED |
+| Receiver-side mapping approval | PENDING |
+| Formal receiver/schema-owner approval | PENDING |
+| Authoritative `INPUT_OUTPUT_CONTRACT.md` wrapper confirmation | PENDING |
+| Receiver-side schema extension | NOT PERFORMED |
+| Receiver-side adapter implementation | NOT PERFORMED |
+
+The earlier statement that producer contract confirmation was pending Aman records the status before his approval. It does not represent the current producer-contract status.
+
+The approval of the producer schema does not authorize receiver-side mapping changes or schema extensions.
+
+Producer-side Day 3 execution and evidence packaging are complete. Receiver-side integration approval remains pending.

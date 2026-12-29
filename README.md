@@ -165,7 +165,75 @@ The integration adapter demonstrates:
 | `schema/` | Canonical evidence schema |
 
 ---
+## 5. FAERS Drug Safety Module
 
+The repository also contains a separate FAERS module under `faers/`.
+
+This module retrieves a bounded set of publicly available adverse-event reports from the FDA OpenFDA API.
+
+### Implemented capabilities
+
+- Bounded public OpenFDA data retrieval.
+- Drug and reaction term normalization while preserving original values.
+- Report-version and potential duplicate-reference handling.
+- Descriptive drug and reaction reporting frequencies.
+- Human-review flags.
+- Preservation of raw API response and retrieval metadata.
+- Automated tests for FAERS components.
+
+### Run the FAERS pipeline
+
+From the repository root:
+
+```powershell
+py -c "from faers.pipeline import run_faers_pipeline; print(run_faers_pipeline(limit=10))"
+```
+
+Default analysis output:
+
+`faers/output/faers_analysis_output.json`
+
+Raw API evidence:
+
+`faers/output/raw_openfda_evidence.json`
+
+### FAERS testing
+
+Run FAERS-specific tests:
+
+```powershell
+py -m pytest .\faers\tests\test_faers_modules.py -v
+```
+
+Run the complete repository test suite:
+
+```powershell
+py -m pytest -q --import-mode=importlib
+```
+
+### FAERS verification status
+
+Latest documented results:
+
+- FAERS tests: 20 passed, 4 subtests passed.
+- Local full repository tests: 59 passed, 4 subtests passed.
+- Clean GitHub snapshot: 82 passed, 4 subtests passed.
+- Two GitHub Actions runs on commit `449072607ccac1bc31c0d27a89fc7bcebeabd43b` succeeded.
+
+These results apply to their respective tested snapshots.
+
+### Outstanding review and integration limitations
+
+- Independent FAERS H-01 to H-07 verification report remains pending.
+- H-03 and H-04 require further verification.
+- Formal sprint acceptance remains pending.
+- Receiver-side mapping approval remains pending.
+- The proposed `REAL_WORLD` data-origin value has an unresolved receiver compatibility blocker.
+- No receiver schema modification or integration adapter implementation is authorized.
+
+Passing tests and successful CI checks do not establish independent verification, formal acceptance, clinical causality, or regulatory conclusions.
+
+---
 # Requirements
 
 You need:

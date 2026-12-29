@@ -482,3 +482,66 @@ It does not demonstrate:
 **Clinical or regulatory decision-making:** Outside implementation scope.
 
 **Latest automated tests:** 39/39 passed.
+### 13.9 FAERS/OpenFDA Architecture and Current Status — 29 December 2026
+
+The repository now includes a separate FAERS processing workflow under `faers/`.
+
+The workflow uses bounded retrieval from the FDA OpenFDA drug-event API and processes retrieved reports through the following stages:
+
+1. Bounded OpenFDA API ingestion.
+2. Raw response preservation and source metadata recording.
+3. Drug and reaction terminology normalization.
+4. Report-version handling and potential duplicate identification.
+5. Descriptive reporting analysis.
+6. Human-review flag generation.
+7. Structured JSON output.
+
+#### Implementation Components
+
+| Component | File |
+|---|---|
+| API ingestion | `faers/ingestion.py` |
+| Normalization | `faers/normalization.py` |
+| Version handling | `faers/version_handling.py` |
+| Descriptive analysis | `faers/analysis.py` |
+| Human-review flags | `faers/review_flags.py` |
+| Pipeline orchestration | `faers/pipeline.py` |
+| Automated tests | `faers/tests/test_faers_modules.py` |
+
+#### Recorded Execution
+
+The latest documented bounded OpenFDA retrieval was performed on 26 December 2026.
+
+- Retrieved reports: 3.
+- Query limit: 3.
+- Query offset: 0.
+- One report had a missing report-version value.
+- Two potential duplicate references were identified.
+- Human-review requirement: all 3 reports.
+
+These results describe the retrieved sample and processing behaviour. They do not establish incidence, risk, causality or clinical significance.
+
+#### Automated Testing
+
+Latest recorded local results:
+
+- FAERS-specific suite: 20 passed, 4 subtests passed.
+- Full repository suite: 59 passed, 4 subtests passed.
+
+These are local test results, not independent verification or formal sprint acceptance.
+
+#### Implementation and Approval Boundaries
+
+The FAERS workflow does not:
+
+- Establish clinical causality.
+- Calculate population incidence or actual risk from report counts.
+- Automatically delete or merge source reports.
+- Make clinical or regulatory decisions.
+- Establish production deployment or live BHIV runtime integration.
+
+Receiver-side mapping approval and formal schema-owner approval remain pending. The `REAL_WORLD` compatibility issue remains unresolved. No unauthorized receiver schema modification or integration adapter has been implemented.
+
+The original EV001–EV010 producer dataset remains synthetic demonstration data and is separate from the externally retrieved OpenFDA sample. DEF-005 remains open because genuine upstream provenance for those 10 synthetic records is unavailable.
+
+**Current architecture status:** Original evidence-processing workflow and FAERS implementation are locally implemented and tested. Independent verification, receiver integration approval and formal sprint acceptance remain pending.

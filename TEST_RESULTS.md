@@ -1033,3 +1033,38 @@ The serialized integration outputs were identical.
 ### 14.4 Verification Boundary
 
 These tests demonstrate local software behavior only. They do not authenticate the synthetic demonstration dataset, establish clinical causality, or demonstrate live API connectivity or production deployment.
+## 15. FAERS and OpenFDA Test Verification
+
+**Verification date:** 29 December 2026
+
+The FAERS module and complete repository test suite were executed locally.
+
+### 15.1 FAERS-Specific Tests
+
+- Test file: `faers/tests/test_faers_modules.py`
+- Tests passed: 20
+- Subtests passed: 4
+- Failures: 0
+- Result: PASS.
+
+### 15.2 Complete Repository Test Suite
+
+- Tests passed: 59
+- Subtests passed: 4
+- Failures: 0
+- Result: PASS.
+
+### 15.3 Historical Clean-Snapshot Results
+
+The following results are preserved separately and refer to a different repository snapshot:
+
+| Test suite | Passed | Subtests passed |
+|---|---:|---:|
+| FAERS clean-snapshot tests | 20 | 4 |
+| Complete repository clean-snapshot tests | 82 | 4 |
+
+### 15.4 Verification Boundaries
+
+These results demonstrate successful execution of the tested software behaviours. They do not independently establish the authenticity or clinical validity of retrieved reports, confirm causality, or constitute independent verification or formal sprint acceptance.
+
+Live OpenFDA retrieval evidence is documented separately under `faers/output/` and the FAERS evidence documents.

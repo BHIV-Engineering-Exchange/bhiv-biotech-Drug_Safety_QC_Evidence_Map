@@ -1297,3 +1297,35 @@ These requirements depend on the applicable laboratory quality system.
 **Clinical causality determination:** Outside project scope.
 
 The QC evidence map therefore serves as a conceptual foundation for future integration, while the current implementation remains a local software-based evidence-processing demonstration.
+## 24.8 Relationship to FAERS/OpenFDA Implementation — 29 December 2026
+
+The repository includes a separate FAERS/OpenFDA processing workflow under `faers/`.
+
+This workflow supports pharmacovigilance evidence processing through:
+
+- Bounded FDA OpenFDA drug-event API ingestion.
+- Drug and reaction terminology normalization.
+- Report-version handling.
+- Potential duplicate identification.
+- Descriptive reporting analysis.
+- Human-review flag generation.
+- Structured JSON output.
+
+The latest documented retrieval processed three externally retrieved reports. All three were flagged for human review.
+
+This workflow is separate from the synthetic laboratory QC demonstration records.
+
+### Important Boundaries
+
+FAERS/OpenFDA processing does not establish:
+
+- Laboratory testing or analytical results.
+- Sample or batch quality.
+- GMP compliance.
+- Product specification compliance.
+- Clinical causality or incidence.
+- Regulatory approval.
+
+The original EV001–EV010 records remain synthetic demonstration data. They are not authenticated laboratory records or genuine FAERS extracts.
+
+**Current status:** Laboratory QC evidence representation and FAERS software processing are demonstrated as separate capabilities. Actual laboratory investigations, independent scientific verification and formal integration acceptance remain outside the completed implementation.

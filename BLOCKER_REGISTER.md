@@ -190,3 +190,96 @@ Remaining external dependencies:
 - Confirmation of the authoritative INPUT_OUTPUT_CONTRACT.md wrapper specification.
 
 Producer-side Day 3 evidence packaging: COMPLETE.
+---
+
+# 7. Latest Blocker and Dependency Status — 29 December 2026
+
+This section supersedes outdated current-status statements in earlier sections. Historical blocker records and their original resolutions are retained for traceability.
+
+## 7.1 Resolved Items
+
+| Item | Latest status | Evidence |
+|---|---|---|
+| B06 — Screenshot evidence | RESOLVED | Six screenshots retained in `evidence_packet/screenshots/`. |
+| B15 — Producer input/output contract | APPROVED BY AMAN | `BHIV_Drug_Safety_Evidence` v1.0.0 file-based JSON exchange. |
+| Producer-side Day 3 implementation | COMPLETED LOCALLY | Normalized input and integrated output generated. |
+| FAERS implementation | IMPLEMENTED AND LOCALLY TESTED | Bounded OpenFDA retrieval, normalization, version handling, descriptive analysis, and review flags. |
+| Local automated testing | PASS | Full suite: 59 passed, 4 subtests passed. FAERS suite: 20 passed, 4 subtests passed. |
+
+## 7.2 Open Blockers and External Dependencies
+
+| ID | Item | Current status | Required next action |
+|---|---|---|---|
+| B01 | Synthetic dataset authenticity | OPEN LIMITATION | Obtain genuine upstream source artifacts before making real-world evidence claims. |
+| B16 | Receiver-side mapping approval | PENDING | Obtain formal approval from the designated schema owner before implementing the mapping. |
+| B17 | DEF-005 upstream provenance | OPEN | Obtain genuine source artifacts and independently verifiable provenance, or an explicitly approved alternative closure. |
+| B18 | Independent FAERS verification | PENDING | Obtain the independent H-01–H-07 verification report and resolve H-03/H-04 partial-verification items. |
+| B19 | Formal sprint acceptance | PENDING | Obtain formal acceptance from the responsible authority. |
+| B20 | Receiver contract confirmation | PENDING | Confirm the authoritative receiver-side wrapper specification and mapping requirements. |
+| B21 | Wider runtime integration and product acceptance | PENDING | Complete the required integration and witnessed acceptance process. |
+
+## 7.3 DEF-005 Provenance Limitation
+
+The original 10 producer-side records, EV001–EV010, are synthetic demonstration data created using ChatGPT.
+
+They are not genuine records retrieved from the external sources named in their illustrative source labels.
+
+The following genuine upstream provenance artifacts are unavailable:
+
+- Source URLs.
+- Independently established underlying datasets.
+- Actual retrieval methods.
+- Verifiable source transformation records.
+
+No provenance values should be fabricated or inferred.
+
+Synthetic labels and usage restrictions must remain preserved. DEF-005 remains OPEN until genuine artifacts are supplied or an alternative closure is explicitly approved.
+
+## 7.4 FAERS Verification Boundary
+
+The FAERS module has executed a bounded OpenFDA retrieval and generated retained raw and processed outputs.
+
+The latest recorded retrieval returned three reports. The implementation and its automated tests demonstrate the tested local software behaviour.
+
+However, independent FAERS verification remains pending.
+
+Successful local tests and GitHub Actions runs do not constitute independent verification or formal sprint acceptance.
+
+FAERS reports are unvalidated, do not establish causality, and report counts do not represent incidence. Human review remains required.
+
+## 7.5 Screenshot Evidence
+
+Six screenshots are currently retained:
+
+- `day3_approved_contract_integration.png`
+- `day3_final_delivery_files.png`
+- `day3_final_test_result.png`
+- `faers_final_verification.png`
+- `faers_raw_source_metadata.png`
+- `faers_tests_final.png`
+
+B06 is resolved. The earlier statement that screenshots remain outstanding is historical and no longer represents the current status.
+
+## 7.6 Latest Overall Assessment
+
+**Producer-side implementation:** Completed locally.
+
+**Producer contract:** Approved by Aman.
+
+**FAERS implementation:** Implemented and locally tested.
+
+**Latest full local test suite:** 59 passed, 4 subtests passed.
+
+**Screenshots:** Captured and retained.
+
+**DEF-005:** OPEN.
+
+**Receiver-side mapping approval:** Pending.
+
+**Independent FAERS verification:** Pending.
+
+**Formal sprint acceptance:** Pending.
+
+**Final documentation and evidence audit:** In progress.
+
+No clinical causality, scientific authentication of synthetic records, regulatory approval, independent verification, or production deployment is claimed.

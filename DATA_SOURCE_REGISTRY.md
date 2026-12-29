@@ -1330,3 +1330,73 @@ Until these requirements are demonstrated, the source should be described as a p
 **Independent authentication of the 10 sample records:** Not performed.
 
 **Clinical or scientific conclusions:** Not established by this implementation.
+## 19.8 Actual External Source Retrieval — FAERS/OpenFDA
+
+### A. Verified Retrieval
+
+The project subsequently implemented and executed a separate bounded retrieval workflow using the FDA OpenFDA drug-event API.
+
+| Field | Recorded information |
+|---|---|
+| Source organisation | U.S. Food and Drug Administration |
+| Access platform | OpenFDA |
+| Dataset | FAERS drug-event reports |
+| Evidence type | RAW_OPENFDA_API_RESPONSE |
+| API query limit | 3 |
+| API query offset | 0 |
+| Retrieval timestamp | 2026-12-26T06:56:08.286953+00:00 |
+| API dataset last-updated metadata | 2026-10-28 |
+| Retrieved reports | 3 |
+| Raw response file | `faers/output/raw_openfda_evidence.json` |
+| Raw response SHA-256 | `841858976C11F4A3753A90DF3F7086D83689E5C8A3D8689E9F02591B54E9AF00` |
+
+The retrieval is a bounded execution, not a complete FAERS database download.
+
+### B. Processing and Provenance
+
+The separate FAERS workflow performs:
+
+- Raw response preservation.
+- Retrieval metadata recording.
+- Drug and reaction term normalization.
+- Report-version handling.
+- Potential duplicate-reference flagging.
+- Descriptive reporting analysis.
+- Human-review flag generation.
+
+The recorded pipeline processed three reports. One report-version flag and two potential duplicate-case-reference flags were identified. All three reports require human review.
+
+### C. Scientific Limitations
+
+- FAERS reports are spontaneous and unvalidated.
+- Report counts do not represent incidence.
+- Reports do not establish causality.
+- Reporting frequency does not establish risk.
+- Potential duplicate references are review indicators, not confirmed duplicates.
+- Human review is required.
+
+### D. Relationship to the Original Demonstration Dataset
+
+The original `sample_data/evidence_records.csv` remains a separate synthetic dataset containing EV001–EV010.
+
+The actual OpenFDA retrieval does not authenticate the original synthetic records, establish their external source provenance, or close DEF-005.
+
+The earlier sections describing the Day 2 synthetic workflow remain historically accurate within that scope.
+
+### E. Updated Source-Access Status
+
+| Source | Project status |
+|---|---|
+| FDA FAERS through OpenFDA | Bounded public retrieval executed |
+| Original EV001–EV010 source labels | Synthetic demonstration labels |
+| DailyMed | No retrieval verified for the current project dataset |
+| PubMed | No retrieval verified for the current project dataset |
+| ClinicalTrials.gov | No retrieval verified for the current project dataset |
+
+**Original synthetic dataset:** Not independently authenticated.
+
+**Separate FAERS/OpenFDA retrieval:** Executed and retained locally.
+
+**Independent scientific verification:** Not established.
+
+**Clinical or regulatory conclusions:** Not established.
