@@ -56,15 +56,19 @@ Authoritative retrieval timestamp: 2026-12-26T06:56:08.286953+00:00 (UTC).
 
 The main analysis output, final verification output, and raw evidence file were generated from one OpenFDA retrieval. Their retrieval timestamps match exactly.
 
-**Complete raw evidence JSON artifact SHA-256:**
+**Full wrapper JSON file SHA-256 (`faers/output/raw_openfda_evidence.json`):**
 
 `841858976C11F4A3753A90DF3F7086D83689E5C8A3D8689E9F02591B54E9AF00`
 
-**Preserved raw OpenFDA response text SHA-256:**
+File size: 517,975 bytes.
+
+**Embedded raw OpenFDA HTTP response body SHA-256 (`raw_response_text` field, UTF-8):**
 
 `5610f74b5e5c4135e779957f9b418c5e4bdf9505a732ea8b140ed157b63d9f6b`
 
-The complete JSON artifact hash identifies the entire `raw_openfda_evidence.json` file. The raw response text hash identifies the preserved `raw_response_text` field within that file.
+Content size: 197,853 bytes (UTF-8 encoded).
+
+The full wrapper JSON file hash identifies the entire `faers/output/raw_openfda_evidence.json` file (517,975 bytes). The embedded raw OpenFDA HTTP response body hash identifies only the preserved `raw_response_text` field (197,853 bytes, UTF-8) within that file. Both values are valid and correspond to different hash targets.
 
 The raw response text SHA-256 was independently recomputed from the preserved response text and matched the embedded `raw_response_sha256` value.
 
@@ -85,14 +89,15 @@ The following items have been addressed locally:
 8. Regenerated main and final verification outputs from one retrieval; all three output timestamps and normalized reports match.
 9. Added regression coverage confirming duplicate indicator value '1' alone does not trigger review; a duplicate reference independently triggers review.
 
-These corrections have been pushed to the existing branch and submitted for independent review by Hariom. Final independent verification and formal acceptance remain pending.
+These earlier evidence corrections (items 1–9 above) have been pushed to the existing branch and submitted for independent review by Hariom. Final independent verification and formal acceptance remain pending.
 
 ## 6. SHA-256 Artifact Manifest
 
 | Artifact | SHA-256 |
 |---|---|
 | faers/output/final_test_results.txt | 8AB13052499F5C8DFB31B18E66FB2D798702029B8DB8DBF6115D8CD8AE3F5356 |
-| faers/output/raw_openfda_evidence.json | 841858976C11F4A3753A90DF3F7086D83689E5C8A3D8689E9F02591B54E9AF00 |
+| faers/output/raw_openfda_evidence.json (full wrapper file, 517,975 bytes) | 841858976C11F4A3753A90DF3F7086D83689E5C8A3D8689E9F02591B54E9AF00 |
+| faers/output/raw_openfda_evidence.json -> `raw_response_text` (embedded HTTP body, 197,853 bytes UTF-8) | 5610f74b5e5c4135e779957f9b418c5e4bdf9505a732ea8b140ed157b63d9f6b |
 | faers/REVIEW_STATUS_CORRECTION.md | 87CB1E61640F3D8FEA402AB8C7092412A84213A8E38A7C466D652EE144E8DC96 |
 | faers/TEST_COUNT_RECONCILIATION.md | AD4365435E5516A00F6432118AC44DE55D0577FAAEBD4AA6B35F13AA113F8373 |
 | faers/VERSION_DUPLICATE_HANDLING_EVIDENCE.md | 52F54DDFA8EEC10F19993DF5E6AAFD2041025D354EA42FAD847749689A7B6D7F |

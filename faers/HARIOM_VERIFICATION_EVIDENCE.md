@@ -40,8 +40,15 @@ Raw evidence file:
 Authoritative retrieval timestamp for the regenerated output set:
 - 2026-12-26T06:56:08.286953+00:00
 
-Raw OpenFDA response SHA-256:
+Raw OpenFDA HTTP response body SHA-256 (`raw_response_text` field, UTF-8):
 - 5610f74b5e5c4135e779957f9b418c5e4bdf9505a732ea8b140ed157b63d9f6b
+- Content size: 197,853 bytes (UTF-8 encoded)
+
+Full wrapper JSON file SHA-256 (`faers/output/raw_openfda_evidence.json`):
+- 841858976C11F4A3753A90DF3F7086D83689E5C8A3D8689E9F02591B54E9AF00
+- File size: 517,975 bytes
+
+Note: These two SHA-256 values hash different targets and are both valid. The wrapper JSON hash (`841858976C11F4A3753A90DF3F7086D83689E5C8A3D8689E9F02591B54E9AF00`) covers the entire `faers/output/raw_openfda_evidence.json` file (517,975 bytes). The embedded response hash (`5610f74b5e5c4135e779957f9b418c5e4bdf9505a732ea8b140ed157b63d9f6b`) covers only the UTF-8 `raw_response_text` field (197,853 bytes) and matches the stored `raw_response_sha256` field.
 
 The preserved evidence includes:
 - Request URL and query parameters.
