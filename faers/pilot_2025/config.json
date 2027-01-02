@@ -1,0 +1,47 @@
+﻿{
+    "project": "FAERS 2025 Drug Safety Pilot",
+    "source": "FDA OpenFDA",
+    "source_endpoint": "https://api.fda.gov/drug/event.json",
+    "dataset": "FDA Adverse Event Reporting System (FAERS)",
+    "date_field": "receivedate",
+    "date_range": {
+        "start": "20250101",
+        "end": "20251231"
+    },
+    "search_field": "patient.drug.openfda.generic_name",
+    "medicines": [
+        {
+            "name": "ATORVASTATIN",
+            "expected_matching_reports": 11028
+        },
+        {
+            "name": "METFORMIN",
+            "expected_matching_reports": 25635
+        },
+        {
+            "name": "IBUPROFEN",
+            "expected_matching_reports": 15798
+        }
+    ],
+    "retrieval": {
+        "page_size": 500,
+        "maximum_limit": 1000,
+        "maximum_skip": 25000,
+        "timeout_seconds": 60,
+        "maximum_retries": 3,
+        "retry_backoff_seconds": 2
+    },
+    "integrity": {
+        "preserve_raw_responses": true,
+        "calculate_sha256": true,
+        "preserve_report_versions": true,
+        "automatically_delete_duplicates": false,
+        "automatically_merge_reports": false
+    },
+    "scientific_boundaries": [
+        "FAERS reports do not establish causality.",
+        "Report counts do not represent incidence or risk.",
+        "Co-reported drugs and reactions must not be treated as confirmed causal relationships.",
+        "Human review is required for interpretation."
+    ]
+}

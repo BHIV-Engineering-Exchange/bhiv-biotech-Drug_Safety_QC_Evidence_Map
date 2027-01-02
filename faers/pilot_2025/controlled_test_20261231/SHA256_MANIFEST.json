@@ -1,0 +1,24 @@
+﻿{
+    "package":  "FAERS 2025 Atorvastatin Controlled Test",
+    "records_retrieved":  5,
+    "retrieval_status":  "INCOMPLETE - CONTROLLED TEST ONLY",
+    "raw_response_sha256":  "1bcf5450b7f65a499af4b91eb90059853a3c7a0c7786fd5da4762848cc5be252",
+    "files":  [
+                  {
+                      "file":  "raw\\atorvastatin_page_0001.json",
+                      "sha256":  "A79713EEFC66EFCDEB75CD7F110B5D83C75D75C3CE4C03E1FCF2E9D91A683FE4"
+                  },
+                  {
+                      "file":  "raw\\atorvastatin_retrieval_summary.json",
+                      "sha256":  "A9DB89507E51D87032CB973BD764B76E20610313A16F56360DB3A94BC4058786"
+                  },
+                  {
+                      "file":  "reports\\atorvastatin_quality_audit.json",
+                      "sha256":  "F23BE9FFDE4BE3A838F8CABA7087DA784FDC1542DF2AB2D2B4C71A7B6DC4724D"
+                  },
+                  {
+                      "file":  "reports\\atorvastatin_quality_audit_after_fix.json",
+                      "sha256":  "210E8A1ACF35DBA412B28ABB1F6218AC8765027C7315FAA212D32C3534D7F609"
+                  }
+              ]
+}
