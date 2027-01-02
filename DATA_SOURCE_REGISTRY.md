@@ -1224,3 +1224,179 @@ A credible source can provide valuable evidence,
 but evidence still requires context, validation,
 documentation, and appropriate human review.
 ```
+# 19. Actual Source-Access and Dataset Verification Status
+
+## 19.1 Purpose
+
+This section distinguishes between:
+
+1. Sources described as potential evidence sources.
+2. Sources represented by labels in the demonstration dataset.
+3. Sources actually accessed and verified during the current project implementation.
+
+These categories must not be treated as equivalent.
+
+## 19.2 Current Project Dataset
+
+The current `sample_data/evidence_records.csv` contains 10 synthetic demonstration records, EV001–EV010.
+
+The dataset was created using ChatGPT for software testing and demonstration. It was not independently retrieved from the external sources named in its records.
+
+Consequently, source labels in the CSV demonstrate the intended evidence structure only. They do not establish that the corresponding external records exist or have been authenticated.
+
+## 19.3 Actual Source-Access Status
+
+| Source | Described in Registry | Represented in Sample Data | External Retrieval Verified for Current Dataset |
+|---|---|---|---|
+| FAERS/AEMS | Yes | Yes | No |
+| OpenFDA | Yes | No | No, not in this local Day 2 workflow |
+| DailyMed | Yes | Yes | No |
+| PubMed | Yes | Yes | No |
+| ClinicalTrials.gov | Yes | Yes | No |
+| FDA Drug Safety Communications | Yes | No | No |
+| WHO Pharmacovigilance Resources | Yes | No | No |
+| EMA Safety Information | Yes | No | No |
+| ICH Guidelines | Yes | No | No |
+
+The table describes the current project evidence and implementation status. It does not assess whether these public sources are generally accessible.
+
+## 19.4 Day 2 Implementation Boundary
+
+The verified Day 2 workflow performs local processing:
+
+```text
+Synthetic CSV Demonstration Dataset
+        ↓
+CSV Header and Field Validation
+        ↓
+Canonical Normalization
+        ↓
+Provenance Metadata Generation
+        ↓
+Structural Evidence Validation
+        ↓
+Duplicate and Conflict Checks
+        ↓
+Drug Matching
+        ↓
+Human Review Queue
+        ↓
+Integrated JSON Output
+```
+
+No live external-source retrieval is demonstrated by this workflow.
+
+## 19.5 Important Provenance and Authenticity Clarification
+
+The SHA-256 fingerprint recorded for the CSV identifies the exact file contents used during processing.
+
+It does not establish:
+
+- Original external source authenticity.
+- Accuracy of the reported observations.
+- Existence of corresponding external case records.
+- Independent scientific validation.
+- Clinical causality.
+
+Structural validation also does not establish scientific or clinical validity.
+
+## 19.6 Future Integration Requirements
+
+Before any external source is represented as an actively integrated evidence source, the project should preserve appropriate supporting information, including:
+
+- Original source record or document.
+- Official source URL or endpoint.
+- Retrieval date and time.
+- Source identifier.
+- Original dataset or document version, where available.
+- Retrieval method.
+- Transformation history.
+- Validation results.
+- Relevant source limitations.
+- Human-review status.
+
+Until these requirements are demonstrated, the source should be described as a potential or documented reference source rather than a verified live integration.
+
+## 19.7 Current Status
+
+**Source registry:** Documented.
+
+**Synthetic demonstration dataset:** Available.
+
+**Local normalization and integration:** Implemented and tested.
+
+**Live external-source retrieval in the current Day 2 workflow:** Not demonstrated.
+
+**Independent authentication of the 10 sample records:** Not performed.
+
+**Clinical or scientific conclusions:** Not established by this implementation.
+## 19.8 Actual External Source Retrieval — FAERS/OpenFDA
+
+### A. Verified Retrieval
+
+The project subsequently implemented and executed a separate bounded retrieval workflow using the FDA OpenFDA drug-event API.
+
+| Field | Recorded information |
+|---|---|
+| Source organisation | U.S. Food and Drug Administration |
+| Access platform | OpenFDA |
+| Dataset | FAERS drug-event reports |
+| Evidence type | RAW_OPENFDA_API_RESPONSE |
+| API query limit | 3 |
+| API query offset | 0 |
+| Retrieval timestamp | 2026-12-26T06:56:08.286953+00:00 |
+| API dataset last-updated metadata | 2026-10-28 |
+| Retrieved reports | 3 |
+| Raw response file | `faers/output/raw_openfda_evidence.json` |
+| Raw response SHA-256 | `841858976C11F4A3753A90DF3F7086D83689E5C8A3D8689E9F02591B54E9AF00` |
+
+The retrieval is a bounded execution, not a complete FAERS database download.
+
+### B. Processing and Provenance
+
+The separate FAERS workflow performs:
+
+- Raw response preservation.
+- Retrieval metadata recording.
+- Drug and reaction term normalization.
+- Report-version handling.
+- Potential duplicate-reference flagging.
+- Descriptive reporting analysis.
+- Human-review flag generation.
+
+The recorded pipeline processed three reports. One report-version flag and two potential duplicate-case-reference flags were identified. All three reports require human review.
+
+### C. Scientific Limitations
+
+- FAERS reports are spontaneous and unvalidated.
+- Report counts do not represent incidence.
+- Reports do not establish causality.
+- Reporting frequency does not establish risk.
+- Potential duplicate references are review indicators, not confirmed duplicates.
+- Human review is required.
+
+### D. Relationship to the Original Demonstration Dataset
+
+The original `sample_data/evidence_records.csv` remains a separate synthetic dataset containing EV001–EV010.
+
+The actual OpenFDA retrieval does not authenticate the original synthetic records, establish their external source provenance, or close DEF-005.
+
+The earlier sections describing the Day 2 synthetic workflow remain historically accurate within that scope.
+
+### E. Updated Source-Access Status
+
+| Source | Project status |
+|---|---|
+| FDA FAERS through OpenFDA | Bounded public retrieval executed |
+| Original EV001–EV010 source labels | Synthetic demonstration labels |
+| DailyMed | No retrieval verified for the current project dataset |
+| PubMed | No retrieval verified for the current project dataset |
+| ClinicalTrials.gov | No retrieval verified for the current project dataset |
+
+**Original synthetic dataset:** Not independently authenticated.
+
+**Separate FAERS/OpenFDA retrieval:** Executed and retained locally.
+
+**Independent scientific verification:** Not established.
+
+**Clinical or regulatory conclusions:** Not established.

@@ -1,0 +1,54 @@
+{
+  "medicine": "ATORVASTATIN",
+  "search_query": "receivedate:[20250101 TO 20251231] AND patient.drug.openfda.generic_name:ATORVASTATIN",
+  "initial_total_matching_records": 11028,
+  "initial_api_last_updated": "2026-10-28",
+  "pages_saved": 1,
+  "records_saved": 5,
+  "reports_collected_for_audit": 5,
+  "retrieval_complete": false,
+  "data_quality_review_required": true,
+  "quality_audit_file": "faers\\pilot_2025\\controlled_test_20261231\\reports\\atorvastatin_quality_audit.json",
+  "report_quality_summary": {
+    "records_examined": 5,
+    "records_with_report_ids": 5,
+    "missing_report_id_count": 0,
+    "missing_report_version_count": 0,
+    "repeated_report_id_count": 0,
+    "repeated_report_ids": {},
+    "duplicate_reference_count": 0,
+    "human_review_required_count": 1,
+    "automatic_deletion_performed": false,
+    "automatic_merging_performed": false
+  },
+  "retrieval_quality_summary": {
+    "pages_examined": 1,
+    "records_retrieved": 5,
+    "expected_total": 11028,
+    "count_matches_expected": false,
+    "api_totals_observed": [
+      11028
+    ],
+    "api_update_dates_observed": [
+      "2026-10-28"
+    ],
+    "warnings": [
+      "RETRIEVED_COUNT_DOES_NOT_MATCH_EXPECTED_TOTAL"
+    ],
+    "automatic_deletion_performed": false,
+    "automatic_merging_performed": false
+  },
+  "warnings": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "skip": 0,
+      "requested_limit": 5,
+      "file": "faers\\pilot_2025\\controlled_test_20261231\\raw\\atorvastatin_page_0001.json",
+      "sha256": "1bcf5450b7f65a499af4b91eb90059853a3c7a0c7786fd5da4762848cc5be252",
+      "records_retrieved": 5,
+      "total_matching_records": 11028,
+      "api_last_updated": "2026-10-28"
+    }
+  ]
+}

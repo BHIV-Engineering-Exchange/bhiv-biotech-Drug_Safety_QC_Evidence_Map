@@ -1,0 +1,113 @@
+{
+  "report_quality": {
+    "records_examined": 5,
+    "records_with_report_ids": 5,
+    "missing_report_id_count": 0,
+    "missing_report_version_count": 0,
+    "repeated_report_id_count": 0,
+    "repeated_report_ids": {},
+    "duplicate_reference_count": 1,
+    "human_review_required_count": 1,
+    "version_metadata": [
+      {
+        "report_id": "10144708",
+        "report_version": "3",
+        "duplicate_indicator": "1",
+        "duplicate_reference": [
+          {
+            "duplicatesource": "VALIDUS PHARMACEUTICALS LLC",
+            "duplicatenumb": "US-VALIDUS PHARMACEUTICALS LLC-US-2015VAL000836"
+          },
+          {
+            "duplicatesource": "SANOFI",
+            "duplicatenumb": "US-SANOFI-AVENTIS-2013SA001163"
+          }
+        ],
+        "duplicate_source": null,
+        "duplicate_number": null,
+        "duplicate_sources": [
+          "VALIDUS PHARMACEUTICALS LLC",
+          "SANOFI"
+        ],
+        "duplicate_numbers": [
+          "US-VALIDUS PHARMACEUTICALS LLC-US-2015VAL000836",
+          "US-SANOFI-AVENTIS-2013SA001163"
+        ],
+        "review_required": true,
+        "review_flags": [
+          "POTENTIAL_DUPLICATE_CASE_REFERENCE"
+        ]
+      },
+      {
+        "report_id": "24795942",
+        "report_version": "1",
+        "duplicate_indicator": null,
+        "duplicate_reference": null,
+        "duplicate_source": null,
+        "duplicate_number": null,
+        "duplicate_sources": [],
+        "duplicate_numbers": [],
+        "review_required": false,
+        "review_flags": []
+      },
+      {
+        "report_id": "24796001",
+        "report_version": "1",
+        "duplicate_indicator": null,
+        "duplicate_reference": null,
+        "duplicate_source": null,
+        "duplicate_number": null,
+        "duplicate_sources": [],
+        "duplicate_numbers": [],
+        "review_required": false,
+        "review_flags": []
+      },
+      {
+        "report_id": "24796020",
+        "report_version": "1",
+        "duplicate_indicator": null,
+        "duplicate_reference": null,
+        "duplicate_source": null,
+        "duplicate_number": null,
+        "duplicate_sources": [],
+        "duplicate_numbers": [],
+        "review_required": false,
+        "review_flags": []
+      },
+      {
+        "report_id": "24796111",
+        "report_version": "11",
+        "duplicate_indicator": null,
+        "duplicate_reference": null,
+        "duplicate_source": null,
+        "duplicate_number": null,
+        "duplicate_sources": [],
+        "duplicate_numbers": [],
+        "review_required": false,
+        "review_flags": []
+      }
+    ],
+    "automatic_deletion_performed": false,
+    "automatic_merging_performed": false
+  },
+  "retrieval_quality": {
+    "pages_examined": 1,
+    "records_retrieved": 5,
+    "expected_total": 11028,
+    "count_matches_expected": false,
+    "api_totals_observed": [
+      11028
+    ],
+    "api_update_dates_observed": [
+      "2026-10-28"
+    ],
+    "warnings": [
+      "RETRIEVED_COUNT_DOES_NOT_MATCH_EXPECTED_TOTAL"
+    ],
+    "automatic_deletion_performed": false,
+    "automatic_merging_performed": false
+  },
+  "overall_review_required": true,
+  "clinical_decision_made": false,
+  "causality_confirmed": false
+}

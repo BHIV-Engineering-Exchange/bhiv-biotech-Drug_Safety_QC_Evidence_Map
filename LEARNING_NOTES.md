@@ -1252,3 +1252,116 @@ and when human review is necessary.
 ```
 
 This project gave me a foundation in pharmacovigilance, drug safety, pharmaceutical QC, evidence validation, data integrity, and basic Python-based evidence tracking.
+# 34. Day 2 Technical Learning and Implementation Reflection
+
+## 34.1 Technical Skills Practised
+
+During Day 2, I gained practical experience with:
+
+1. Reading and processing CSV files using Python.
+2. Mapping input fields to a canonical evidence schema.
+3. Validating required columns and data formats.
+4. Handling invalid and missing values.
+5. Generating structured JSON output.
+6. Preserving evidence provenance and transformation history.
+7. Generating SHA-256 file fingerprints.
+8. Implementing rule-based duplicate and conflict detection.
+9. Understanding exact drug/product matching.
+10. Creating human-review flags for records requiring further assessment.
+11. Writing automated tests using pytest.
+12. Recording integration results and maintaining project documentation.
+
+## 34.2 Understanding Software Validation
+
+I learned that structural validation and scientific validation are different.
+
+A record can pass software validation while its underlying information remains unverified.
+
+Similarly, a duplicate or conflict detection rule can identify a potential issue without resolving its scientific meaning.
+
+## 34.3 Understanding Provenance and Data Integrity
+
+I learned that provenance should preserve information about the original record, its identifier, source label, and transformation history.
+
+I also learned that a SHA-256 fingerprint identifies file contents but does not authenticate the original source.
+
+## 34.4 Testing and Verification
+
+The latest complete automated test execution produced:
+
+**39 tests collected and 39 passed.**
+
+The local integration workflow processed 10 demonstration records and generated structured output with nine human-review items.
+
+These results demonstrate tested software behaviour, not verified clinical or laboratory evidence.
+
+## 34.5 Final Learning Outcome
+
+This project helped me understand how pharmacy knowledge, pharmacovigilance, pharmaceutical quality control, data integrity, and basic programming can contribute to a structured evidence-management workflow.
+
+I also learned the importance of documenting limitations honestly and avoiding scientific conclusions that the available data cannot support.
+# 35. FAERS/OpenFDA Technical Learning and Reflection
+
+## 35.1 External Data Retrieval
+
+I gained practical experience retrieving bounded drug-event data from the FDA OpenFDA API.
+
+I learned the importance of recording:
+
+- The original external data source.
+- API retrieval timestamp.
+- Query parameters and retrieval limits.
+- Raw response files.
+- SHA-256 file fingerprints.
+- Source update information.
+
+The implementation retrieved three drug-event reports during the documented API run.
+
+## 35.2 Pharmacovigilance Data Processing
+
+I practised building a structured workflow for:
+
+1. Ingesting raw OpenFDA drug-event data.
+2. Normalizing drug and reaction terminology.
+3. Handling report-version information.
+4. Identifying potential duplicate references.
+5. Generating descriptive reporting outputs.
+6. Flagging records for human review.
+7. Producing structured JSON outputs.
+
+## 35.3 Understanding FAERS Limitations
+
+I learned that FAERS reports are spontaneous safety reports and are not independently verified evidence of causality.
+
+Report counts do not establish incidence, risk, or the probability that a medicine caused an event.
+
+Potential duplicates and missing report-version information require careful interpretation rather than automatic deletion or merging.
+
+Human review remains necessary.
+
+## 35.4 Testing and Reproducibility
+
+The latest local verification produced:
+
+- FAERS tests: 20 passed, 4 subtests passed.
+- Full repository tests: 59 passed, 4 subtests passed.
+
+I learned to distinguish local test results from previously recorded GitHub Actions results and independent verification.
+
+Successful automated tests demonstrate the tested software behaviour. They do not independently establish scientific validity or formal project acceptance.
+
+## 35.5 Understanding Integration and Approval Boundaries
+
+I learned that approval of a producer-side data contract does not automatically authorize changes to a receiving system.
+
+Technical mapping review and formal schema-owner approval are separate steps.
+
+I also learned that unresolved compatibility issues should be documented rather than bypassed through an unapproved adapter or schema modification.
+
+## 35.6 Final Learning Outcome
+
+The FAERS implementation strengthened my understanding of pharmacovigilance data retrieval, normalization, provenance, reproducibility, descriptive analysis, and human-review requirements.
+
+The most important lesson is that reliable evidence processing requires both technical correctness and scientific restraint.
+
+Data should not be presented as authenticated, independently verified, or clinically conclusive when the available evidence does not support those claims.

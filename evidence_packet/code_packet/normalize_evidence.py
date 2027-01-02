@@ -1,6 +1,7 @@
-import csv
+﻿import csv
 import json
 import argparse
+import hashlib
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -31,8 +32,34 @@ SOURCE_ORGANISATIONS = {
     "Drug Quality Complaint": "Source organisation not specified",
     "Medication Error Report": "Source organisation not specified"
 }
+REQUIRED_CSV_COLUMNS = {
+    "Evidence_ID",
+    "Source",
+    "Evidence_Type",
+    "Drug_Product",
+    "Observation",
+    "Date",
+    "Population_Context",
+    "Measurement_Result",
+    "Supporting_Documentation",
+    "Evidence_Quality",
+    "Validation_Status",
+    "Limitations",
+    "Reviewer_Action",
+    "Human_Review_Required"
+}
 
 
+def calculate_file_sha256(file_path):
+    """Calculate the SHA-256 hash of an input file."""
+
+    sha256_hash = hashlib.sha256()
+
+    with Path(file_path).open("rb") as file:
+        for chunk in iter(lambda: file.read(4096), b""):
+            sha256_hash.update(chunk)
+
+    return sha256_hash.hexdigest()
 def load_csv(csv_file):
     """Load the existing evidence CSV without modifying it."""
 
@@ -51,48 +78,85 @@ def load_csv(csv_file):
 
         reader = csv.DictReader(file)
 
+        if reader.fieldnames is None:
+            raise ValueError(
+                "CSV file is empty or has no header row."
+            )
+
+        missing_columns = (
+            REQUIRED_CSV_COLUMNS - set(reader.fieldnames)
+        )
+
+        if missing_columns:
+            raise ValueError(
+                "CSV is missing required columns: "
+                + ", ".join(sorted(missing_columns))
+            )
+
         return list(reader)
 
 
 def parse_human_review_flag(value):
-    """Convert Yes/No CSV value into a boolean."""
+    """Strictly convert Yes/No CSV values into booleans."""
 
     if value is None:
+        raise ValueError(
+            "Human_Review_Required cannot be empty."
+        )
+
+    normalized_value = value.strip().lower()
+
+    if normalized_value == "yes":
+        return True
+
+    if normalized_value == "no":
         return False
 
-    return value.strip().lower() == "yes"
+    raise ValueError(
+        f"Invalid Human_Review_Required value: {value!r}. "
+        "Expected Yes or No."
+    )
 
 
 def normalize_date(value):
-    """Preserve valid YYYY-MM-DD dates."""
+    """Validate and preserve dates in YYYY-MM-DD format."""
 
-    if not value:
+    if not value or not value.strip():
         return ""
+
+    normalized_value = value.strip()
 
     try:
         datetime.strptime(
-            value.strip(),
+            normalized_value,
             "%Y-%m-%d"
         )
 
-        return value.strip()
+        return normalized_value
 
     except ValueError:
-        return value.strip()
+        raise ValueError(
+            f"Invalid date: {normalized_value!r}. "
+            "Expected YYYY-MM-DD format."
+        )
 
 
 def get_source_organisation(source):
-    """Map a known source to its organisation."""
+    """Map the original source while preserving synthetic labels."""
 
     source = source.strip()
+    original_source = source.split(
+        " (illustrative source label; synthetic demonstration data)",
+        1
+    )[0].strip()
 
     return SOURCE_ORGANISATIONS.get(
-        source,
+        original_source,
         "Source organisation not specified"
     )
 
 
-def normalize_record(record):
+def normalize_record(record, source_version="unknown"):
     """
     Convert one existing CSV record into the
     canonical Test 3 evidence structure.
@@ -211,7 +275,7 @@ def normalize_record(record):
                 ).isoformat(),
 
             "source_version":
-                "existing_test1_csv",
+                source_version,
 
             "transformation_path": [
                 "existing_csv",
@@ -248,11 +312,11 @@ def normalize_record(record):
     return normalized_record
 
 
-def normalize_records(records):
+def normalize_records(records, source_version="unknown"):
     """Normalize all evidence records."""
 
     return [
-        normalize_record(record)
+        normalize_record(record, source_version)
         for record in records
     ]
 
@@ -324,8 +388,16 @@ def main():
             args.input
         )
 
+        input_path = Path(args.input)
+
+        source_version = (
+            f"{input_path.name}|sha256:"
+            f"{calculate_file_sha256(input_path)}"
+        )
+
         normalized_records = normalize_records(
-            records
+            records,
+            source_version
         )
 
         save_json(
@@ -359,3 +431,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+

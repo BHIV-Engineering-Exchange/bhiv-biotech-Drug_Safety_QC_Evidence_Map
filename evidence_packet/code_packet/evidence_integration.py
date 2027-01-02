@@ -1,4 +1,4 @@
-"""
+﻿"""
 Drug Safety Evidence Integration Module
 
 Purpose:
@@ -12,16 +12,16 @@ import json
 from pathlib import Path
 import sys
 
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from validate_evidence import validate_record
-from detect_duplicates import detect_duplicates
-from detect_conflicts import detect_conflicts
-from drug_matcher import match_drug
-from human_review import (
+from validation.validate_evidence import validate_record
+from duplicates.detect_duplicates import detect_duplicates
+from conflicts.detect_conflicts import detect_conflicts
+from matching.drug_matcher import match_drug
+from review.human_review import (
     review_for_validation,
     review_for_conflict,
     review_for_matching
@@ -191,16 +191,40 @@ def integrate_evidence(json_file, drug_query):
     if matching_review["human_review_required"]:
         review_results.append(matching_review)
 
-            # Preserve human-review requirements already present
-    # in the canonical source records.
+    # Preserve source flags and add specific evidence-status reasons.
+
+    status_review_reasons = {
+        "NEEDS REVIEW": "EVIDENCE_STATUS_NEEDS_REVIEW",
+        "INCOMPLETE": "EVIDENCE_STATUS_INCOMPLETE",
+        "UNVERIFIED": "EVIDENCE_STATUS_UNVERIFIED",
+        "CONFLICTING": "EVIDENCE_STATUS_CONFLICTING"
+    }
 
     for record in records:
 
-        if record.get("human_review_flag") is True:
+        review_reasons = []
 
+        if record.get("human_review_flag") is True:
+            review_reasons.append(
+                "SOURCE_RECORD_REVIEW_FLAG"
+            )
+
+        original_status = str(
+            record.get("validation_status", "")
+        ).strip().upper()
+
+        status_reason = status_review_reasons.get(
+            original_status
+        )
+
+        if status_reason:
+            review_reasons.append(status_reason)
+
+        if review_reasons:
             review_results.append({
                 "human_review_required": True,
-                "review_reason": "SOURCE_RECORD_REVIEW_FLAG",
+                "review_reason": review_reasons[0],
+                "review_reasons": review_reasons,
                 "evidence_ids": [
                     record.get("evidence_id")
                 ],
@@ -208,7 +232,6 @@ def integrate_evidence(json_file, drug_query):
                 "safety_confirmed": False,
                 "causality_confirmed": False
             })
-
     # -----------------------------
     # Final structured output
     # -----------------------------
@@ -279,7 +302,11 @@ def save_output(output, output_file):
 
 if __name__ == "__main__":
 
-    input_file = "normalized_evidence.json"
+    input_file = (
+        "normalized_data/"
+        "normalized_evidence.json"
+    )
+
     output_file = (
         "integration/"
         "integrated_evidence_output.json"
