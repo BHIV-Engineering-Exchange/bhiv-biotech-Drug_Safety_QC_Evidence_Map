@@ -27,3 +27,7 @@ Thumbs.db
 # Historical development backups
 *backup*
 *_before_FAERS_appendix.md
+# FAERS pilot temporary development scripts
+/faers/pilot_2025/fix_*.py
+/faers/pilot_2025/integrate_*.py
+/faers/pilot_2025/update_*.py
